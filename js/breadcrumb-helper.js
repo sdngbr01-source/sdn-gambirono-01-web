@@ -91,12 +91,9 @@
             icon: 'fa-clipboard-check',
             layout: 'sidebar',
             menus: [
-                { key: 'semua', href: 'assessment.html', icon: 'fa-clipboard-list', label: 'Semua Assessment' },
-                { key: 'tryout', href: 'assessment.html#tryout', icon: 'fa-graduation-cap', label: 'Tryout TKA' },
-                { key: 'asa6', href: 'assessment.html#asa6', icon: 'fa-clipboard-list', label: 'ASA Kelas 6' },
-                { key: 'asa4', href: 'assessment.html#asa4', icon: 'fa-users', label: 'ASA Kelas 4' },
-                { key: 'asa5', href: 'assessment.html#asa5', icon: 'fa-user-astronaut', label: 'ASA Kelas 5' },
-                { key: 'asaj', href: 'assessment.html#asaj', icon: 'fa-star-of-life', label: 'ASAJ' }
+               // Ganti array menu ASSESSMENT Anda menjadi seperti ini:
+{ key: 'platform', href: 'assessment.html', icon: 'fa-laptop-code', label: 'Platform Assessment' },
+{ key: 'hasil', href: 'hasil-assessment.html', icon: 'fa-chart-line', label: 'Hasil Assessment' }
             ]
         },
         kalender: {
