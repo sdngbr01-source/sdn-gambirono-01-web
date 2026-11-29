@@ -83,7 +83,8 @@
             menus: [
                 { key: 'semua', href: 'jurnal.html', icon: 'fa-book-open', label: 'Semua Jurnal' },
                 { key: 'kaih', href: 'jurnal.html#kaih', icon: 'fa-star', label: '7 Kebiasaan Anak Hebat' },
-                { key: 'ramadhan', href: 'jurnal.html#ramadhan', icon: 'fa-mosque', label: 'Jurnal Ramadhan' }
+                { key: 'ramadhan', href: 'jurnal.html#ramadhan', icon: 'fa-mosque', label: 'Jurnal Ramadhan' },
+               { key: 'hasil', href: '7kaih.html', icon: 'fa-chart-line', label: 'Hasil Jurnal' }
             ]
         },
         assessment: {
