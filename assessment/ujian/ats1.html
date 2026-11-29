@@ -367,7 +367,7 @@ function isExcluded(mapel, kategori) {
 }
 
 /* =====================================================
-   PROSES DATA DARI SHEET (Sesuai Header Anda)
+   PROSES DATA DARI SHEET
    ===================================================== */
 function processAtsData(json) {
   const headers = json.headers || [];
@@ -383,7 +383,6 @@ function processAtsData(json) {
   const byKey = {};
 
   docs.forEach(d => {
-    // Ambil data sesuai header spreadsheet Anda
     const siswaId   = pickString(d, ['siswaId', 'nis'], '');
     const siswaNama = pickString(d, ['siswaNama', 'nama'], '');
     const kelas     = pickString(d, ['kelas'], '-');
@@ -395,7 +394,6 @@ function processAtsData(json) {
     if (!siswaId && !siswaNama) return;
     if (isExcluded(mapel, kategori)) return;
 
-    // Prioritas nilai: nilaiFinal -> nilaiAkhir -> hitung manual
     let nilai = pickNumber(d, ['nilaiFinal', 'nilaiAkhir'], null);
     if (nilai === null || nilai < 0) {
       const PGK  = pickNumber(d, ['nilaiPGK'], 0);
@@ -448,12 +446,11 @@ function processAtsData(json) {
 }
 
 /* =====================================================
-   FETCH — AUTO DETECT (google.script.run vs fetch)
+   FETCH DENGAN JSONP (Anti-CORS Vercel)
    ===================================================== */
 function fetchAtsFromSheet(sheetName) {
   return new Promise((resolve, reject) => {
     if (typeof google !== 'undefined' && google.script && google.script.run) {
-      // Mode di dalam Apps Script
       google.script.run
         .withSuccessHandler(json => {
           try { resolve(processAtsData(json)); }
@@ -461,13 +458,31 @@ function fetchAtsFromSheet(sheetName) {
         })
         .withFailureHandler(err => reject(err))
         .getAnswersServer(sheetName);
-    } else {
-      // Mode hosting eksternal (Vercel, GitHub, dll)
-      fetch(`${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}`)
-        .then(r => r.json())
-        .then(json => resolve(processAtsData(json)))
-        .catch(reject);
+      return;
     }
+
+    const callbackName = 'gas_jsonp_' + Math.round(100000 * Math.random());
+    
+    window[callbackName] = function(json) {
+      try {
+        resolve(processAtsData(json));
+      } catch (e) {
+        reject(e);
+      } finally {
+        if (script.parentNode) script.parentNode.removeChild(script);
+        delete window[callbackName];
+      }
+    };
+
+    const script = document.createElement('script');
+    script.src = `${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}&callback=${callbackName}`;
+    script.onerror = function() {
+      reject(new Error('Gagal memuat data dari server'));
+      if (script.parentNode) script.parentNode.removeChild(script);
+      delete window[callbackName];
+    };
+    
+    document.body.appendChild(script);
   });
 }
 
