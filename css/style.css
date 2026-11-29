@@ -5330,3 +5330,119 @@ window.addEventListener('scroll', function() {
         grid-template-columns: 1fr;
     }
 }
+/* ============================================ */
+/* FIX TOTAL LAYOUT MOBILE (GLOBAL)             */
+/* ============================================ */
+@media screen and (max-width: 768px) {
+    /* 1. Reset Padding Body agar tidak ada ruang kosong aneh di kiri */
+    body {
+        padding-left: 0 !important;
+        padding-top: 60px !important; /* Beri ruang untuk navbar atas */
+    }
+
+    /* 2. Perbaiki Navbar (Sidebar jadi Menu Atas) */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+        z-index: 9999;
+    }
+
+    .navbar .container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    /* Sembunyikan logo teks besar di mobile, cukup logo kecil */
+    .navbar-logo .logo-text {
+        display: none;
+    }
+    .navbar-logo .logo-img {
+        width: 40px;
+        margin-bottom: 0;
+    }
+
+    /* Tombol Hamburger */
+    .navbar-toggle {
+        display: block !important;
+        color: white;
+        font-size: 24px;
+    }
+
+    /* Menu Dropdown Mobile */
+    .navbar-menu {
+        position: fixed;
+        top: 60px;
+        left: -100%; /* Sembunyikan ke kiri */
+        width: 280px;
+        height: calc(100vh - 60px);
+        background: #2c3e50;
+        transition: left 0.3s ease;
+        padding: 20px;
+        overflow-y: auto;
+        z-index: 9998;
+    }
+    
+    .navbar-menu.active {
+        left: 0; /* Munculkan saat hamburger diklik */
+    }
+
+    .navbar-menu ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* 3. Perbaiki Container Konten Utama */
+    .container {
+        padding: 0 15px !important;
+    }
+
+    /* 4. Perbaiki Section (Jarak antar bagian) */
+    section, .hero, .tryout-tka, .absensi-section, .jurnal {
+        padding: 30px 0 !important;
+    }
+
+    /* 5. Perbaiki Judul Section (Jangan terlalu besar) */
+    .section-header h2 {
+        font-size: 1.5rem !important;
+    }
+
+    /* 6. Perbaiki Tabel & Kartu agar bisa di-scroll */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    table {
+        min-width: 600px; /* Paksa tabel melebar agar rapi */
+    }
+
+    /* 7. Perbaiki Grid (Jurnal, Guru, Prestasi, dll) agar 1 Kolom di HP */
+    .jurnal-grid, .visi-misi-content, .guru-grid, .galeri-grid, .profil-grid, .prestasi-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    /* 8. Perbaiki Breadcrumb */
+    .breadcrumb-section {
+        padding: 10px 15px !important;
+        background: transparent !important;
+    }
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 0.8rem;
+        gap: 5px;
+    }
+}
