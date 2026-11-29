@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasil Assessment - SDN Gambirono 01</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/breadcrumb.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+
+<style>
+  /* ============================================
+     HASIL ASSESSMENT — layout tab samping
+     ============================================ */
+  .ha-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+    min-height: calc(100vh - 80px);
+  }
+
+  .ha-wrapper {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    margin-top: 30px;
+    min-height: 600px;
+  }
+
+  /* SIDEBAR KIRI (tab ujian) */
+  .ha-sidebar {
+    background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
+    padding: 20px 12px;
+    overflow-y: auto;
+    max-height: 700px;
+  }
+
+  .ha-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ha-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: rgba(255,255,255,.85);
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+  .ha-nav-btn i { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+  .ha-nav-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .ha-nav-btn.active {
+    background: #fff;
+    color: #312e81;
+    box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  }
+
+  /* MAIN */
+  .ha-main { display: flex; flex-direction: column; background: #f8fafc; }
+
+  .ha-topbar {
+    display: none;
+    padding: 12px 16px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    align-items: center;
+    gap: 12px;
+  }
+  .ha-topbar button {
+    background: #f1f5f9; border: none; color: #1e1b4b;
+    font-size: 1.1rem; width: 40px; height: 40px;
+    border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ha-topbar-title {
+    flex: 1; font-weight: 700; font-size: .9rem; color: #1e1b4b;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .ha-content {
+    flex: 1; position: relative; min-height: 600px;
+  }
+  .ha-content iframe {
+    width: 100%; height: 100%; min-height: 600px;
+    border: none; display: block; background: #fff;
+  }
+
+  .ha-welcome {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 40px 20px; text-align: center; gap: 12px;
+  }
+  .ha-welcome .emoji { font-size: 3.5rem; }
+  .ha-welcome h3 { font-size: 1.3rem; font-weight: 700; color: #1e1b4b; margin: 0; }
+  .ha-welcome p { font-size: .9rem; color: #6b7280; max-width: 360px; line-height: 1.5; margin: 0; }
+
+  @media (max-width: 820px) {
+    .ha-wrapper { grid-template-columns: 1fr; min-height: auto; }
+    .ha-sidebar { display: none; padding: 12px; }
+    .ha-sidebar.open { display: block; }
+    .ha-topbar { display: flex; }
+    .ha-content { min-height: 500px; }
+    .ha-content iframe { min-height: 500px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<section class="breadcrumb-section">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html"><i class="fas fa-home"></i> Beranda</a>
+      <span>/</span>
+      <span class="active">Hasil Assessment</span>
+    </div>
+  </div>
+</section>
+
+<section class="ha-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Hasil Assessment</h2>
+      <p>Daftar nilai siswa per kelas — pilih jenis ujian di tab samping</p>
+    </div>
+
+    <div class="ha-wrapper">
+      <aside class="ha-sidebar" id="haSidebar">
+        <div class="ha-nav" id="haNavContainer"></div>
+      </aside>
+
+      <main class="ha-main">
+        <div class="ha-topbar">
+          <button id="haMenuToggle"><i class="fas fa-bars"></i></button>
+          <div class="ha-topbar-title" id="haTopbarTitle">Hasil Assessment</div>
+        </div>
+        <div class="ha-content" id="haContentArea">
+          <div class="ha-welcome" id="haWelcome">
+            <div class="emoji">📊</div>
+            <h3>Pilih Ujian</h3>
+            <p>Klik salah satu tab di samping untuk melihat daftar nilai siswa kelas 4, 5, dan 6.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="../js/breadcrumb-helper.js"
+        data-base="../"
+        data-section="hasil-assessment"
+        data-section-active="semua"
+        data-breadcrumb="Hasil Assessment"></script>
+<script src="../js/main.js"></script>
+
+<script>
+  /* =====================================================
+     KONFIGURASI TAB HASIL UJIAN
+     ===================================================== */
+  const HA_TABS = [
+    { id: 'ats1', label: 'Ujian ATS 1', icon: 'fa-file-pen',       url: 'ujian/ats1.html' },
+    { id: 'asas', label: 'Ujian ASAS',  icon: 'fa-book-open',      url: 'ujian/asas.html' },
+    { id: 'ats2', label: 'Ujian ATS 2', icon: 'fa-file-pen',       url: 'ujian/ats2.html' },
+    { id: 'asat', label: 'Ujian ASAT',  icon: 'fa-file-signature', url: 'ujian/asat.html' },
+    { id: 'asaj', label: 'Ujian ASAJ',  icon: 'fa-star',           url: 'ujian/asaj.html' }
+  ];
+
+  let haActiveTab = null;
+
+  function haRenderNav() {
+    const c = document.getElementById('haNavContainer');
+    if (!c) return;
+    c.innerHTML = '';
+    HA_TABS.forEach(tab => {
+      const btn = document.createElement('button');
+      btn.className = 'ha-nav-btn';
+      btn.dataset.tab = tab.id;
+      btn.innerHTML = `<i class="fas ${tab.icon}"></i><span>${tab.label}</span>`;
+      btn.addEventListener('click', () => haOpenTab(tab));
+      c.appendChild(btn);
+    });
+  }
+
+  function haOpenTab(tab) {
+    if (haActiveTab === tab.id) return;
+    haActiveTab = tab.id;
+
+    document.querySelectorAll('.ha-nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab.id);
+    });
+
+    document.getElementById('haTopbarTitle').textContent = tab.label;
+
+    const welcome = document.getElementById('haWelcome');
+    if (welcome) welcome.remove();
+
+    document.querySelectorAll('#haContentArea iframe').forEach(f => {
+      f.style.display = 'none';
+    });
+
+    const frameId = `ha-frame-${tab.id}`;
+    let frame = document.getElementById(frameId);
+
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = frameId;
+      frame.src = tab.url;
+      frame.loading = 'lazy';
+      frame.setAttribute('title', tab.label);
+      document.getElementById('haContentArea').appendChild(frame);
+    } else {
+      frame.style.display = 'block';
+    }
+
+    document.getElementById('haSidebar')?.classList.remove('open');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    haRenderNav();
+    document.getElementById('haMenuToggle')?.addEventListener('click', () => {
+      document.getElementById('haSidebar')?.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
