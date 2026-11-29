@@ -258,7 +258,7 @@
 
 <div class="container">
   <div class="header">
-    <h1>🏆 <span class="highlight">Asesmen Sumatif Aakhir Semester</span></h1>
+    <h1>🏆 <span class="highlight">Asesmen Sumatif Akhir Semester</span></h1>
     <div class="subtitle">SDN Gambirono 01 · Kelas 4 · 5 · 6</div>
   </div>
 
@@ -312,6 +312,11 @@
 </div>
 
 <script>
+/* =====================================================
+   KONFIGURASI
+   ===================================================== */
+const BACKUP_GAS_URL = 'https://script.google.com/macros/s/AKfycbyyoqOGDaB0-fhjVFOKNk-edteuSYgiQ6XPyxj2bgW9oWOZVdBpOi1oRoVbjKz5_Lx9/exec';
+
 /* =====================================================
    STATE
    ===================================================== */
@@ -378,18 +383,18 @@ function processAtsData(json) {
   const byKey = {};
 
   docs.forEach(d => {
-    const siswaId   = pickString(d, ['siswaId','nis'], '');
-    const siswaNama = pickString(d, ['siswaNama','nama'], '');
+    const siswaId   = pickString(d, ['siswaId', 'nis'], '');
+    const siswaNama = pickString(d, ['siswaNama', 'nama'], '');
     const kelas     = pickString(d, ['kelas'], '-');
-    const mapel     = pickString(d, ['mataPelajaran','mapel'], '');
+    const mapel     = pickString(d, ['mataPelajaran', 'mapel'], '');
     const kategori  = pickString(d, ['kategori'], '');
     const examId    = pickString(d, ['examId'], '') || mapel;
-    const waktu     = pickString(d, ['waktu','updateTime'], '');
+    const waktu     = pickString(d, ['waktu', 'updateTime'], '');
 
     if (!siswaId && !siswaNama) return;
     if (isExcluded(mapel, kategori)) return;
 
-    let nilai = pickNumber(d, ['nilaiFinal','nilaiAkhir'], null);
+    let nilai = pickNumber(d, ['nilaiFinal', 'nilaiAkhir'], null);
     if (nilai === null || nilai < 0) {
       const PGK  = pickNumber(d, ['nilaiPGK'], 0);
       const PG   = pickNumber(d, ['nilaiPG'], 0);
@@ -441,28 +446,16 @@ function processAtsData(json) {
 }
 
 /* =====================================================
-   FETCH — AUTO DETECT (google.script.run vs fetch)
+   FETCH - PERSIS SEPERTI 7KAIH (TANPA JSONP)
    ===================================================== */
-function fetchAtsFromSheet(sheetName) {
-  return new Promise((resolve, reject) => {
-    if (typeof google !== 'undefined' && google.script && google.script.run) {
-      // Mode di dalam Apps Script
-      google.script.run
-        .withSuccessHandler(json => {
-          try { resolve(processAtsData(json)); }
-          catch (e) { reject(e); }
-        })
-        .withFailureHandler(err => reject(err))
-        .getAnswersServer(sheetName);
-    } else {
-      // Mode hosting eksternal (fallback)
-      const BACKUP_GAS_URL = 'https://script.google.com/macros/s/AKfycbw476BkMPUzeKowHqqLjTvynfpUsxP0AGtKsdom5MxghG1UMLXKagH8J88yneD1wCUMJQ/exec';
-      fetch(`${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}`)
-        .then(r => r.json())
-        .then(json => resolve(processAtsData(json)))
-        .catch(reject);
-    }
-  });
+async function fetchAtsFromSheet(sheetName) {
+  const url = `${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}`;
+  
+  const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  
+  const json = await res.json();
+  return processAtsData(json);
 }
 
 /* =====================================================
@@ -505,7 +498,7 @@ function renderAtsPages() {
 }
 
 /* =====================================================
-   PAGE INFO
+   PAGE INFO & TIMER
    ===================================================== */
 function updatePageInfo() {
   const start = currentPageIndex * ROWS_PER_PAGE + 1;
@@ -522,9 +515,6 @@ function hitungMaxPage() {
   return maxLen === 0 ? 0 : Math.ceil(maxLen / ROWS_PER_PAGE) - 1;
 }
 
-/* =====================================================
-   TIMER
-   ===================================================== */
 function startAnimation() {
   stopAnimation();
   currentPageIndex = 0;
@@ -584,7 +574,7 @@ function togglePause() {
 }
 
 /* =====================================================
-   LOAD DATA
+   LOAD DATA (Sama persis seperti 7kaih)
    ===================================================== */
 async function loadAllData() {
   const statsEl = document.getElementById('stats');
@@ -604,6 +594,7 @@ async function loadAllData() {
   });
 
   try {
+    // Panggil menggunakan fungsi fetch biasa (seperti 7kaih)
     const [d4, d5, d6] = await Promise.all([
       fetchAtsFromSheet('kelas4').catch(e => { console.error('K4:', e); return null; }),
       fetchAtsFromSheet('kelas5').catch(e => { console.error('K5:', e); return null; }),
@@ -614,12 +605,9 @@ async function loadAllData() {
     dataAts5 = d5 || [];
     dataAts6 = d6 || [];
 
-    if (d4 === null) document.getElementById('tbody-ats-4').innerHTML =
-      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 4</td></tr>`;
-    if (d5 === null) document.getElementById('tbody-ats-5').innerHTML =
-      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 5</td></tr>`;
-    if (d6 === null) document.getElementById('tbody-ats-6').innerHTML =
-      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 6</td></tr>`;
+    if (d4 === null) document.getElementById('tbody-ats-4').innerHTML = `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 4</td></tr>`;
+    if (d5 === null) document.getElementById('tbody-ats-5').innerHTML = `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 5</td></tr>`;
+    if (d6 === null) document.getElementById('tbody-ats-6').innerHTML = `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 6</td></tr>`;
 
     statsEl.textContent = `✅ Data dimuat — K4: ${dataAts4.length} · K5: ${dataAts5.length} · K6: ${dataAts6.length} siswa`;
 
