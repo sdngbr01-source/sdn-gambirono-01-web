@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#667eea">
-<title>Asesmen Sumatif Akhir Semester</title>
+<title>Asesmen Sumatif Tengah Semester</title>
 <style>
   *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
   :root {
@@ -313,6 +313,11 @@
 
 <script>
 /* =====================================================
+   KONFIGURASI
+   ===================================================== */
+const BACKUP_GAS_URL = 'https://script.google.com/macros/s/AKfycbyyoqOGDaB0-fhjVFOKNk-edteuSYgiQ6XPyxj2bgW9oWOZVdBpOi1oRoVbjKz5_Lx9/exec';
+
+/* =====================================================
    STATE
    ===================================================== */
 let dataAts4 = [], dataAts5 = [], dataAts6 = [];
@@ -362,7 +367,7 @@ function isExcluded(mapel, kategori) {
 }
 
 /* =====================================================
-   PROSES DATA DARI SHEET
+   PROSES DATA DARI SHEET (Sesuai Header Anda)
    ===================================================== */
 function processAtsData(json) {
   const headers = json.headers || [];
@@ -378,18 +383,20 @@ function processAtsData(json) {
   const byKey = {};
 
   docs.forEach(d => {
-    const siswaId   = pickString(d, ['siswaId','nis'], '');
-    const siswaNama = pickString(d, ['siswaNama','nama'], '');
+    // Ambil data sesuai header spreadsheet Anda
+    const siswaId   = pickString(d, ['siswaId', 'nis'], '');
+    const siswaNama = pickString(d, ['siswaNama', 'nama'], '');
     const kelas     = pickString(d, ['kelas'], '-');
-    const mapel     = pickString(d, ['mataPelajaran','mapel'], '');
+    const mapel     = pickString(d, ['mataPelajaran', 'mapel'], '');
     const kategori  = pickString(d, ['kategori'], '');
     const examId    = pickString(d, ['examId'], '') || mapel;
-    const waktu     = pickString(d, ['waktu','updateTime'], '');
+    const waktu     = pickString(d, ['waktu', 'updateTime'], '');
 
     if (!siswaId && !siswaNama) return;
     if (isExcluded(mapel, kategori)) return;
 
-    let nilai = pickNumber(d, ['nilaiFinal','nilaiAkhir'], null);
+    // Prioritas nilai: nilaiFinal -> nilaiAkhir -> hitung manual
+    let nilai = pickNumber(d, ['nilaiFinal', 'nilaiAkhir'], null);
     if (nilai === null || nilai < 0) {
       const PGK  = pickNumber(d, ['nilaiPGK'], 0);
       const PG   = pickNumber(d, ['nilaiPG'], 0);
@@ -455,8 +462,7 @@ function fetchAtsFromSheet(sheetName) {
         .withFailureHandler(err => reject(err))
         .getAnswersServer(sheetName);
     } else {
-      // Mode hosting eksternal (fallback)
-      const BACKUP_GAS_URL = 'https://script.google.com/macros/s/AKfycbyyoqOGDaB0-fhjVFOKNk-edteuSYgiQ6XPyxj2bgW9oWOZVdBpOi1oRoVbjKz5_Lx9/exec';
+      // Mode hosting eksternal (Vercel, GitHub, dll)
       fetch(`${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}`)
         .then(r => r.json())
         .then(json => resolve(processAtsData(json)))
