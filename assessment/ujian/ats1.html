@@ -446,44 +446,16 @@ function processAtsData(json) {
 }
 
 /* =====================================================
-   FETCH DENGAN JSONP (Anti-CORS Vercel)
+   FETCH - PERSIS SEPERTI 7KAIH (TANPA JSONP)
    ===================================================== */
-function fetchAtsFromSheet(sheetName) {
-  return new Promise((resolve, reject) => {
-    if (typeof google !== 'undefined' && google.script && google.script.run) {
-      google.script.run
-        .withSuccessHandler(json => {
-          try { resolve(processAtsData(json)); }
-          catch (e) { reject(e); }
-        })
-        .withFailureHandler(err => reject(err))
-        .getAnswersServer(sheetName);
-      return;
-    }
-
-    const callbackName = 'gas_jsonp_' + Math.round(100000 * Math.random());
-    
-    window[callbackName] = function(json) {
-      try {
-        resolve(processAtsData(json));
-      } catch (e) {
-        reject(e);
-      } finally {
-        if (script.parentNode) script.parentNode.removeChild(script);
-        delete window[callbackName];
-      }
-    };
-
-    const script = document.createElement('script');
-    script.src = `${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}&callback=${callbackName}`;
-    script.onerror = function() {
-      reject(new Error('Gagal memuat data dari server'));
-      if (script.parentNode) script.parentNode.removeChild(script);
-      delete window[callbackName];
-    };
-    
-    document.body.appendChild(script);
-  });
+async function fetchAtsFromSheet(sheetName) {
+  const url = `${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}`;
+  
+  const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  
+  const json = await res.json();
+  return processAtsData(json);
 }
 
 /* =====================================================
@@ -526,7 +498,7 @@ function renderAtsPages() {
 }
 
 /* =====================================================
-   PAGE INFO
+   PAGE INFO & TIMER
    ===================================================== */
 function updatePageInfo() {
   const start = currentPageIndex * ROWS_PER_PAGE + 1;
@@ -543,9 +515,6 @@ function hitungMaxPage() {
   return maxLen === 0 ? 0 : Math.ceil(maxLen / ROWS_PER_PAGE) - 1;
 }
 
-/* =====================================================
-   TIMER
-   ===================================================== */
 function startAnimation() {
   stopAnimation();
   currentPageIndex = 0;
@@ -605,7 +574,7 @@ function togglePause() {
 }
 
 /* =====================================================
-   LOAD DATA
+   LOAD DATA (Sama persis seperti 7kaih)
    ===================================================== */
 async function loadAllData() {
   const statsEl = document.getElementById('stats');
@@ -625,6 +594,7 @@ async function loadAllData() {
   });
 
   try {
+    // Panggil menggunakan fungsi fetch biasa (seperti 7kaih)
     const [d4, d5, d6] = await Promise.all([
       fetchAtsFromSheet('kelas4').catch(e => { console.error('K4:', e); return null; }),
       fetchAtsFromSheet('kelas5').catch(e => { console.error('K5:', e); return null; }),
@@ -635,12 +605,9 @@ async function loadAllData() {
     dataAts5 = d5 || [];
     dataAts6 = d6 || [];
 
-    if (d4 === null) document.getElementById('tbody-ats-4').innerHTML =
-      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 4</td></tr>`;
-    if (d5 === null) document.getElementById('tbody-ats-5').innerHTML =
-      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 5</td></tr>`;
-    if (d6 === null) document.getElementById('tbody-ats-6').innerHTML =
-      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 6</td></tr>`;
+    if (d4 === null) document.getElementById('tbody-ats-4').innerHTML = `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 4</td></tr>`;
+    if (d5 === null) document.getElementById('tbody-ats-5').innerHTML = `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 5</td></tr>`;
+    if (d6 === null) document.getElementById('tbody-ats-6').innerHTML = `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 6</td></tr>`;
 
     statsEl.textContent = `✅ Data dimuat — K4: ${dataAts4.length} · K5: ${dataAts5.length} · K6: ${dataAts6.length} siswa`;
 
