@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#667eea">
+<title>Asesmen Sumatif Akhir Semester</title>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg-1:#667eea; --bg-2:#764ba2;
+    --card:#fff; --text:#1f2937; --muted:#6b7280;
+    --gold:#fbbf24; --gold-2:#f59e0b;
+    --green:#059669;
+    --shadow:0 10px 30px rgba(0,0,0,.2);
+    --radius:16px;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    font-family:var(--font);
+    background:linear-gradient(135deg,var(--bg-1) 0%,var(--bg-2) 100%);
+    min-height:100vh; min-height:100dvh;
+    padding:16px; color:var(--text);
+    overflow-x:hidden;
+  }
+  .container { max-width:1400px; margin:0 auto; width:100%; }
+
+  /* HEADER */
+  .header { text-align:center; margin-bottom:20px; animation:fadeDown .6s ease; }
+  .header h1 {
+    color:#fff; font-size:clamp(1.15rem,4vw,2rem); font-weight:800;
+    line-height:1.3; text-shadow:0 2px 8px rgba(0,0,0,.35); margin-bottom:6px;
+  }
+  .header h1 .highlight {
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .header .subtitle {
+    color:rgba(255,255,255,.9); font-size:clamp(.75rem,2.5vw,.95rem);
+    font-weight:500; letter-spacing:.3px;
+  }
+  @keyframes fadeDown {
+    from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)}
+  }
+
+  /* PAGE INFO */
+  .page-info {
+    text-align:center; color:#fff;
+    font-size:clamp(.8rem,2.5vw,1rem); font-weight:700;
+    padding:12px 16px;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:12px;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    margin-bottom:12px; letter-spacing:.4px;
+    animation:fadeDown .6s ease .1s both;
+  }
+  .page-info.flash { animation:flash .8s ease; }
+  @keyframes flash {
+    0%{background:rgba(255,255,255,.16);transform:scale(1)}
+    50%{background:rgba(255,215,0,.45);transform:scale(1.02)}
+    100%{background:rgba(255,255,255,.16);transform:scale(1)}
+  }
+
+  /* PROGRESS */
+  .progress-bar-container {
+    width:100%; height:5px; background:rgba(255,255,255,.2);
+    border-radius:999px; overflow:hidden; margin-bottom:20px;
+  }
+  .progress-bar-fill {
+    height:100%; background:linear-gradient(90deg,var(--gold),#ff6f00);
+    width:0%; border-radius:999px; transition:width .3s linear;
+  }
+
+  /* GRID */
+  .columns { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:900px){ .columns { grid-template-columns:1fr; gap:14px; } }
+
+  /* CARD */
+  .column {
+    background:var(--card); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow);
+    display:flex; flex-direction:column;
+    animation:cardIn .5s ease both;
+  }
+  .column:nth-child(1){animation-delay:.05s}
+  .column:nth-child(2){animation-delay:.12s}
+  .column:nth-child(3){animation-delay:.19s}
+  @keyframes cardIn {
+    from{opacity:0;transform:translateY(20px) scale(.98)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  .column-header {
+    padding:14px 16px; text-align:center; color:#fff;
+    font-weight:800; font-size:clamp(.95rem,2.5vw,1.15rem);
+    letter-spacing:.5px;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    text-shadow:0 1px 3px rgba(0,0,0,.2);
+  }
+  .kelas-4 .column-header{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%)}
+  .kelas-5 .column-header{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)}
+  .kelas-6 .column-header{
+    background:linear-gradient(135deg,#43e97b 0%,#38f9d7 100%);
+    color:#0b3d2e; text-shadow:none;
+  }
+
+  /* TABLE */
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table { width:100%; border-collapse:collapse; font-size:clamp(.75rem,2vw,.88rem); }
+  thead { background:#f8f9fa; }
+  th {
+    padding:10px 8px; text-align:center; font-weight:700;
+    color:#374151; border-bottom:2px solid #e5e7eb;
+    font-size:.85em; text-transform:uppercase;
+    letter-spacing:.4px; white-space:nowrap;
+  }
+  td {
+    padding:10px 8px; text-align:center;
+    border-bottom:1px solid #f1f5f9; color:#374151;
+    font-variant-numeric:tabular-nums;
+  }
+  tbody tr { transition:background .2s; animation:fadeRow .4s ease both; }
+  tbody tr:nth-child(1){animation-delay:.04s}
+  tbody tr:nth-child(2){animation-delay:.08s}
+  tbody tr:nth-child(3){animation-delay:.12s}
+  tbody tr:nth-child(4){animation-delay:.16s}
+  tbody tr:nth-child(5){animation-delay:.20s}
+  tbody tr:nth-child(6){animation-delay:.24s}
+  tbody tr:nth-child(7){animation-delay:.28s}
+  tbody tr:nth-child(8){animation-delay:.32s}
+  tbody tr:nth-child(9){animation-delay:.36s}
+  tbody tr:nth-child(10){animation-delay:.40s}
+  @keyframes fadeRow {
+    from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)}
+  }
+  tbody tr:hover { background:#f0f7ff; }
+  tbody tr:nth-child(even) { background:#fafafa; }
+
+  .rank-1 { background:linear-gradient(90deg,#fff9c4,#ffeb3b33) !important; font-weight:700; }
+  .rank-2 { background:linear-gradient(90deg,#f5f5f5,#e0e0e033) !important; }
+  .rank-3 { background:linear-gradient(90deg,#ffe0b2,#ffb74d33) !important; }
+
+  .badge-no {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%;
+    background:#e5e7eb; color:#4b5563;
+    font-size:.78em; font-weight:800;
+    font-variant-numeric:tabular-nums;
+  }
+  .rank-1 .badge-no{background:var(--gold);color:#78350f;box-shadow:0 2px 6px rgba(251,191,36,.5)}
+  .rank-2 .badge-no{background:#9ca3af;color:#fff}
+  .rank-3 .badge-no{background:#f59e0b;color:#fff}
+
+  .nilai { font-weight:800; color:var(--green); font-size:1.02em; }
+  .nama-cell {
+    text-align:left !important; padding-left:10px !important;
+    font-weight:600;
+  }
+
+  /* STATE */
+  .loading, .empty, .error {
+    padding:28px 16px; text-align:center;
+    color:var(--muted); font-style:italic; font-size:.88em;
+  }
+  .error { color:#dc2626; font-style:normal; font-weight:600; }
+  .loading::after {
+    content:''; display:inline-block;
+    width:14px; height:14px; margin-left:8px;
+    vertical-align:middle;
+    border:2px solid #d1d5db; border-top-color:#667eea;
+    border-radius:50%; animation:spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* FOOTER */
+  .stats {
+    text-align:center; color:#fff; margin-top:20px;
+    font-size:clamp(.72rem,2vw,.9rem); opacity:.92; font-weight:500;
+  }
+  .btn-refresh {
+    display:block; margin:16px auto 0;
+    padding:12px 28px; background:#fff; color:#667eea;
+    border:none; border-radius:999px; font-weight:800;
+    font-size:.9em; cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.2);
+    transition:transform .2s,box-shadow .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-refresh:hover, .btn-refresh:active {
+    transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.3);
+  }
+  .btn-refresh:active { transform:translateY(0) scale(.97); }
+  .btn-refresh:disabled { opacity:.5; cursor:not-allowed; }
+
+  /* CONTROL PANEL */
+  .control-panel {
+    position:fixed;
+    bottom:max(12px,env(safe-area-inset-bottom,12px));
+    right:max(12px,env(safe-area-inset-right,12px));
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    padding:8px 10px; border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.3);
+    display:flex; gap:6px; align-items:center;
+    z-index:1000; font-size:.72rem;
+    border:1px solid rgba(255,255,255,.3);
+  }
+  .control-panel button {
+    padding:8px 12px; border:none; border-radius:8px;
+    cursor:pointer; font-weight:800; font-size:.72rem;
+    background:#667eea; color:#fff;
+    transition:background .2s,transform .15s;
+    -webkit-tap-highlight-color:transparent;
+    min-height:34px; min-width:44px;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .control-panel button:active { transform:scale(.94); }
+  .control-panel button:hover { background:#5568d8; }
+  .control-panel button.paused { background:#f59e0b; }
+  .control-panel .label {
+    color:#374151; font-weight:700; padding:0 4px;
+    display:inline-flex; align-items:center; gap:3px;
+    white-space:nowrap;
+  }
+  .countdown {
+    display:inline-block; min-width:22px; text-align:center;
+    font-weight:900; color:#dc2626;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* MOBILE */
+  @media (max-width:640px) {
+    body { padding:10px; }
+    .column-header { padding:12px; font-size:.95rem; }
+    th, td { padding:8px 6px; font-size:.72rem; }
+    .badge-no { width:22px; height:22px; font-size:.7em; }
+    .control-panel { padding:6px 8px; gap:4px; }
+    .control-panel button {
+      padding:6px 9px; font-size:.68rem;
+      min-height:30px; min-width:38px;
+    }
+    .control-panel .label { font-size:.68rem; }
+    .nama-cell {
+      max-width:130px; overflow:hidden;
+      text-overflow:ellipsis; white-space:nowrap;
+    }
+    .btn-refresh { padding:10px 22px; font-size:.82em; }
+  }
+  @media (min-width:641px) and (max-width:900px) {
+    .columns { grid-template-columns:1fr 1fr; }
+    .columns .column:last-child { grid-column:1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🏆 <span class="highlight">Asesmen Sumatif Tengah Semester</span></h1>
+    <div class="subtitle">SDN Gambirono 01 · Kelas 4 · 5 · 6</div>
+  </div>
+
+  <div class="page-info" id="pageInfo">⏳ Memuat data...</div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+
+  <div class="columns">
+    <div class="column kelas-4">
+      <div class="column-header">📚 KELAS 4</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Total Nilai</th></tr></thead>
+          <tbody id="tbody-ats-4"><tr><td colspan="4" class="loading">Memuat...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="column kelas-5">
+      <div class="column-header">📖 KELAS 5</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Total Nilai</th></tr></thead>
+          <tbody id="tbody-ats-5"><tr><td colspan="4" class="loading">Memuat...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="column kelas-6">
+      <div class="column-header">🎓 KELAS 6</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Total Nilai</th></tr></thead>
+          <tbody id="tbody-ats-6"><tr><td colspan="4" class="loading">Memuat...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <p class="stats" id="stats">Memuat data...</p>
+  <button class="btn-refresh" id="btnRefresh" onclick="loadAllData()">🔄 Refresh Data</button>
+</div>
+
+<div class="control-panel">
+  <span class="label">⏱️ <span class="countdown" id="countdown">10</span>s</span>
+  <button id="btnPause" onclick="togglePause()">⏸️</button>
+  <button onclick="nextPage()" aria-label="Next">⏭️</button>
+  <button onclick="prevPage()" aria-label="Prev">⏮️</button>
+</div>
+
+<script>
+/* =====================================================
+   STATE
+   ===================================================== */
+let dataAts4 = [], dataAts5 = [], dataAts6 = [];
+let currentPageIndex = 0;
+let maxPageIndex = 0;
+const ROWS_PER_PAGE = 10;
+
+let countdownTimer = null;
+let countdownValue = 10;
+const PAGE_DURATION = 10;
+let isPaused = false;
+
+/* =====================================================
+   HELPER
+   ===================================================== */
+function escapeHtml(t) {
+  const d = document.createElement('div');
+  d.textContent = t ?? '';
+  return d.innerHTML;
+}
+function pickNumber(obj, keys, def = 0) {
+  for (const k of keys) {
+    if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== '') {
+      const n = Number(obj[k]);
+      if (!isNaN(n)) return n;
+    }
+  }
+  return def;
+}
+function pickString(obj, keys, def = '') {
+  for (const k of keys) {
+    if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== '') {
+      return String(obj[k]);
+    }
+  }
+  return def;
+}
+
+const EXCLUDED_KEYWORDS = [
+  'uji coba','ujicoba','uji-coba','uji_coba',
+  'try out','tryout','try-out',
+  'testing','latihan','remedial','percobaan','simulasi'
+];
+function isExcluded(mapel, kategori) {
+  const s = `${mapel || ''} ${kategori || ''}`.toLowerCase();
+  return EXCLUDED_KEYWORDS.some(ex => s.includes(ex));
+}
+
+/* =====================================================
+   PROSES DATA DARI SHEET
+   ===================================================== */
+function processAtsData(json) {
+  const headers = json.headers || [];
+  const rows    = json.rows    || [];
+  if (headers.length === 0) return [];
+
+  const docs = rows.map(r => {
+    const o = {};
+    headers.forEach((h, i) => o[h] = r[i]);
+    return o;
+  });
+
+  const byKey = {};
+
+  docs.forEach(d => {
+    const siswaId   = pickString(d, ['siswaId','nis'], '');
+    const siswaNama = pickString(d, ['siswaNama','nama'], '');
+    const kelas     = pickString(d, ['kelas'], '-');
+    const mapel     = pickString(d, ['mataPelajaran','mapel'], '');
+    const kategori  = pickString(d, ['kategori'], '');
+    const examId    = pickString(d, ['examId'], '') || mapel;
+    const waktu     = pickString(d, ['waktu','updateTime'], '');
+
+    if (!siswaId && !siswaNama) return;
+    if (isExcluded(mapel, kategori)) return;
+
+    let nilai = pickNumber(d, ['nilaiFinal','nilaiAkhir'], null);
+    if (nilai === null || nilai < 0) {
+      const PGK  = pickNumber(d, ['nilaiPGK'], 0);
+      const PG   = pickNumber(d, ['nilaiPG'], 0);
+      const BS   = pickNumber(d, ['nilaiBS'], 0);
+      const tPGK = pickNumber(d, ['totalPGK'], 0);
+      const tPG  = pickNumber(d, ['totalPG'], 0);
+      const tBS  = pickNumber(d, ['totalBS'], 0);
+      const tot  = tPGK + tPG + tBS;
+      nilai = tot > 0
+        ? Math.round(((PGK+PG+BS)/tot) * 100 * 100) / 100
+        : 0;
+    }
+
+    const waktuNum = waktu ? new Date(waktu).getTime() || 0 : 0;
+    const key = `${siswaId}::${examId}`;
+
+    const existing = byKey[key];
+    if (!existing || waktuNum > existing.waktuNum ||
+        (waktuNum === existing.waktuNum && nilai > existing.nilai)) {
+      byKey[key] = { siswaId, siswaNama, kelas, nilai, waktuNum, examId, mapel };
+    }
+  });
+
+  const bySiswa = {};
+  Object.values(byKey).forEach(item => {
+    const sid = item.siswaId || item.siswaNama;
+    if (!bySiswa[sid]) {
+      bySiswa[sid] = {
+        nama: item.siswaNama || 'Tanpa Nama',
+        kelas: item.kelas,
+        totalNilai: 0
+      };
+    }
+    bySiswa[sid].totalNilai += item.nilai;
+  });
+
+  const hasil = Object.values(bySiswa).map(s => ({
+    nama: s.nama,
+    kelas: s.kelas,
+    totalNilai: Math.round(s.totalNilai * 100) / 100
+  }));
+
+  hasil.sort((a, b) => {
+    if (b.totalNilai !== a.totalNilai) return b.totalNilai - a.totalNilai;
+    return a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' });
+  });
+
+  return hasil;
+}
+
+/* =====================================================
+   FETCH — AUTO DETECT (google.script.run vs fetch)
+   ===================================================== */
+function fetchAtsFromSheet(sheetName) {
+  return new Promise((resolve, reject) => {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      // Mode di dalam Apps Script
+      google.script.run
+        .withSuccessHandler(json => {
+          try { resolve(processAtsData(json)); }
+          catch (e) { reject(e); }
+        })
+        .withFailureHandler(err => reject(err))
+        .getAnswersServer(sheetName);
+    } else {
+      // Mode hosting eksternal (fallback)
+      const BACKUP_GAS_URL = 'https://script.google.com/macros/s/AKfycbw476BkMPUzeKowHqqLjTvynfpUsxP0AGtKsdom5MxghG1UMLXKagH8J88yneD1wCUMJQ/exec';
+      fetch(`${BACKUP_GAS_URL}?action=getAnswers&sheet=${sheetName}`)
+        .then(r => r.json())
+        .then(json => resolve(processAtsData(json)))
+        .catch(reject);
+    }
+  });
+}
+
+/* =====================================================
+   RENDER
+   ===================================================== */
+function renderAtsTable(tbodyId, fullData, pageIndex, label) {
+  const tbody = document.getElementById(tbodyId);
+  if (!fullData || fullData.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">Belum ada data ${label}</td></tr>`;
+    return;
+  }
+  const start = pageIndex * ROWS_PER_PAGE;
+  const pageData = fullData.slice(start, start + ROWS_PER_PAGE);
+  if (pageData.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">—</td></tr>`;
+    return;
+  }
+  let html = '';
+  pageData.forEach((item, idx) => {
+    const rank = start + idx + 1;
+    const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+    const nilaiTampil = Number.isInteger(item.totalNilai)
+      ? item.totalNilai
+      : Number(item.totalNilai).toFixed(2);
+    html += `
+      <tr class="${rankClass}">
+        <td><span class="badge-no">${rank}</span></td>
+        <td class="nama-cell">${escapeHtml(item.nama)}</td>
+        <td>${escapeHtml(String(item.kelas))}</td>
+        <td class="nilai">${nilaiTampil}</td>
+      </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function renderAtsPages() {
+  renderAtsTable('tbody-ats-4', dataAts4, currentPageIndex, 'Kelas 4');
+  renderAtsTable('tbody-ats-5', dataAts5, currentPageIndex, 'Kelas 5');
+  renderAtsTable('tbody-ats-6', dataAts6, currentPageIndex, 'Kelas 6');
+}
+
+/* =====================================================
+   PAGE INFO
+   ===================================================== */
+function updatePageInfo() {
+  const start = currentPageIndex * ROWS_PER_PAGE + 1;
+  const end = start + ROWS_PER_PAGE - 1;
+  const info = document.getElementById('pageInfo');
+  info.textContent = `🏅 Ranking ${start} - ${end} · Halaman ${currentPageIndex + 1} / ${maxPageIndex + 1}`;
+  info.classList.remove('flash');
+  void info.offsetWidth;
+  info.classList.add('flash');
+}
+
+function hitungMaxPage() {
+  const maxLen = Math.max(dataAts4.length, dataAts5.length, dataAts6.length) || 0;
+  return maxLen === 0 ? 0 : Math.ceil(maxLen / ROWS_PER_PAGE) - 1;
+}
+
+/* =====================================================
+   TIMER
+   ===================================================== */
+function startAnimation() {
+  stopAnimation();
+  currentPageIndex = 0;
+  maxPageIndex = hitungMaxPage();
+  renderAtsPages();
+  updatePageInfo();
+
+  countdownValue = PAGE_DURATION;
+  updateCountdownDisplay();
+  updateProgressBar(0);
+
+  countdownTimer = setInterval(() => {
+    if (isPaused) return;
+    countdownValue--;
+    updateCountdownDisplay();
+    updateProgressBar(((PAGE_DURATION - countdownValue) / PAGE_DURATION) * 100);
+    if (countdownValue <= 0) nextPage();
+  }, 1000);
+}
+
+function stopAnimation() {
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+}
+
+function nextPage() {
+  currentPageIndex++;
+  if (currentPageIndex > maxPageIndex) currentPageIndex = 0;
+  renderAtsPages();
+  updatePageInfo();
+  resetCountdown();
+}
+
+function prevPage() {
+  currentPageIndex--;
+  if (currentPageIndex < 0) currentPageIndex = maxPageIndex;
+  renderAtsPages();
+  updatePageInfo();
+  resetCountdown();
+}
+
+function resetCountdown() {
+  countdownValue = PAGE_DURATION;
+  updateCountdownDisplay();
+  updateProgressBar(0);
+}
+function updateCountdownDisplay() {
+  document.getElementById('countdown').textContent = countdownValue;
+}
+function updateProgressBar(p) {
+  document.getElementById('progressBar').style.width = p + '%';
+}
+function togglePause() {
+  isPaused = !isPaused;
+  const btn = document.getElementById('btnPause');
+  btn.textContent = isPaused ? '▶️' : '⏸️';
+  btn.classList.toggle('paused', isPaused);
+}
+
+/* =====================================================
+   LOAD DATA
+   ===================================================== */
+async function loadAllData() {
+  const statsEl = document.getElementById('stats');
+  const refreshBtn = document.getElementById('btnRefresh');
+  statsEl.textContent = '⏳ Memuat data...';
+  document.getElementById('pageInfo').textContent = '⏳ Memuat data...';
+  refreshBtn.disabled = true;
+
+  stopAnimation();
+  isPaused = false;
+  document.getElementById('btnPause').textContent = '⏸️';
+  document.getElementById('btnPause').classList.remove('paused');
+
+  ['ats-4','ats-5','ats-6'].forEach(k => {
+    document.getElementById(`tbody-${k}`).innerHTML =
+      `<tr><td colspan="4" class="loading">Memuat...</td></tr>`;
+  });
+
+  try {
+    const [d4, d5, d6] = await Promise.all([
+      fetchAtsFromSheet('kelas4').catch(e => { console.error('K4:', e); return null; }),
+      fetchAtsFromSheet('kelas5').catch(e => { console.error('K5:', e); return null; }),
+      fetchAtsFromSheet('kelas6').catch(e => { console.error('K6:', e); return null; })
+    ]);
+
+    dataAts4 = d4 || [];
+    dataAts5 = d5 || [];
+    dataAts6 = d6 || [];
+
+    if (d4 === null) document.getElementById('tbody-ats-4').innerHTML =
+      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 4</td></tr>`;
+    if (d5 === null) document.getElementById('tbody-ats-5').innerHTML =
+      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 5</td></tr>`;
+    if (d6 === null) document.getElementById('tbody-ats-6').innerHTML =
+      `<tr><td colspan="4" class="error">⚠️ Gagal memuat Kelas 6</td></tr>`;
+
+    statsEl.textContent = `✅ Data dimuat — K4: ${dataAts4.length} · K5: ${dataAts5.length} · K6: ${dataAts6.length} siswa`;
+
+    startAnimation();
+  } catch (err) {
+    console.error('Fatal:', err);
+    statsEl.textContent = '❌ Terjadi kesalahan saat memuat data';
+  } finally {
+    refreshBtn.disabled = false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadAllData);
+</script>
+</body>
+</html>
