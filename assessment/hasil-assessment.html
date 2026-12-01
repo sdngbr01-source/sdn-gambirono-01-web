@@ -12,27 +12,18 @@
 
 <style>
   /* ============================================
-     HASIL ASSESSMENT — Tab Atas & Full Width
+     HASIL ASSESSMENT — layout tab samping
      ============================================ */
   .ha-section {
-    padding: 40px 0 60px;
+    padding: 60px 0;
     background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
     min-height: calc(100vh - 80px);
   }
 
-  /* Container Full Width */
-  .ha-full-container {
-    width: 100%;
-    max-width: 100%;
-    padding: 0 24px;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-
-  /* Wrapper Utama */
   .ha-wrapper {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
     background: #fff;
     border-radius: 16px;
     overflow: hidden;
@@ -41,40 +32,38 @@
     min-height: 600px;
   }
 
-  /* Navigasi Tab di Atas */
+  /* SIDEBAR KIRI (tab ujian) */
   .ha-sidebar {
     background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
-    padding: 16px 20px;
+    padding: 20px 12px;
     overflow-y: auto;
-    width: 100%;
-    box-sizing: border-box;
-    display: block !important;
+    max-height: 700px;
   }
 
   .ha-nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .ha-nav-btn {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
+    gap: 12px;
+    padding: 12px 14px;
     border-radius: 10px;
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid transparent;
     color: rgba(255,255,255,.85);
-    font-size: .9rem;
+    font-size: .88rem;
     font-weight: 600;
     cursor: pointer;
     transition: all .2s;
     text-align: left;
     font-family: inherit;
-    white-space: nowrap;
+    width: 100%;
   }
-  .ha-nav-btn i { font-size: 1rem; text-align: center; flex-shrink: 0; }
+  .ha-nav-btn i { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
   .ha-nav-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
   .ha-nav-btn.active {
     background: #fff;
@@ -82,11 +71,27 @@
     box-shadow: 0 4px 14px rgba(0,0,0,.2);
   }
 
-  /* Main */
-  .ha-main { display: flex; flex-direction: column; background: #f8fafc; flex: 1; }
+  /* MAIN */
+  .ha-main { display: flex; flex-direction: column; background: #f8fafc; }
 
-  /* Sembunyikan topbar (menu sudah di atas) */
-  .ha-topbar { display: none !important; }
+  .ha-topbar {
+    display: none;
+    padding: 12px 16px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    align-items: center;
+    gap: 12px;
+  }
+  .ha-topbar button {
+    background: #f1f5f9; border: none; color: #1e1b4b;
+    font-size: 1.1rem; width: 40px; height: 40px;
+    border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ha-topbar-title {
+    flex: 1; font-weight: 700; font-size: .9rem; color: #1e1b4b;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
 
   .ha-content {
     flex: 1; position: relative; min-height: 600px;
@@ -101,24 +106,16 @@
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     padding: 40px 20px; text-align: center; gap: 12px;
-    background: #fff;
-    z-index: 5;
   }
   .ha-welcome .emoji { font-size: 3.5rem; }
   .ha-welcome h3 { font-size: 1.3rem; font-weight: 700; color: #1e1b4b; margin: 0; }
   .ha-welcome p { font-size: .9rem; color: #6b7280; max-width: 360px; line-height: 1.5; margin: 0; }
 
-  /* Mobile */
   @media (max-width: 820px) {
-    .ha-full-container { padding: 0 16px; }
-    .ha-wrapper { min-height: auto; }
-    .ha-sidebar { padding: 12px; }
-    .ha-nav-btn { 
-      padding: 8px 12px; 
-      font-size: .8rem;
-      flex: 1 1 calc(50% - 10px); 
-      justify-content: center;
-    }
+    .ha-wrapper { grid-template-columns: 1fr; min-height: auto; }
+    .ha-sidebar { display: none; padding: 12px; }
+    .ha-sidebar.open { display: block; }
+    .ha-topbar { display: flex; }
     .ha-content { min-height: 500px; }
     .ha-content iframe { min-height: 500px; }
   }
@@ -126,12 +123,10 @@
 </head>
 <body>
 
-<!-- PLACEHOLDER NAVBAR ASLI -->
 <div id="navbar-placeholder"></div>
 
-<!-- BREADCRUMB ASLI -->
 <section class="breadcrumb-section">
-  <div class="ha-full-container">
+  <div class="container">
     <div class="breadcrumb">
       <a href="../index.html"><i class="fas fa-home"></i> Beranda</a>
       <span>/</span>
@@ -141,31 +136,27 @@
 </section>
 
 <section class="ha-section">
-  <div class="ha-full-container">
+  <div class="container">
     <div class="section-header">
       <h2>Hasil Assessment</h2>
-      <p>Daftar nilai siswa per kelas — pilih jenis ujian di tab atas</p>
+      <p>Daftar nilai siswa per kelas — pilih jenis ujian di tab samping</p>
     </div>
 
     <div class="ha-wrapper">
-      
-      <!-- SIDEBAR DIPINDAH KE ATAS, ID & CLASS TETAP SAMA -->
       <aside class="ha-sidebar" id="haSidebar">
         <div class="ha-nav" id="haNavContainer"></div>
       </aside>
 
       <main class="ha-main">
-        <!-- Topbar disembunyikan lewat CSS, tetap ada di HTML -->
         <div class="ha-topbar">
           <button id="haMenuToggle"><i class="fas fa-bars"></i></button>
           <div class="ha-topbar-title" id="haTopbarTitle">Hasil Assessment</div>
         </div>
-        
         <div class="ha-content" id="haContentArea">
           <div class="ha-welcome" id="haWelcome">
             <div class="emoji">📊</div>
             <h3>Pilih Ujian</h3>
-            <p>Klik salah satu tab di atas untuk melihat daftar nilai siswa kelas 4, 5, dan 6.</p>
+            <p>Klik salah satu tab di samping untuk melihat daftar nilai siswa kelas 4, 5, dan 6.</p>
           </div>
         </div>
       </main>
@@ -173,82 +164,83 @@
   </div>
 </section>
 
-<!-- PLACEHOLDER FOOTER ASLI -->
 <div id="footer-placeholder"></div>
 
-<!-- SCRIPT ASLI (Breadcrumb & Main.js) -->
 <script src="../js/breadcrumb-helper.js" 
         data-base="../"
         data-section="assessment"
         data-section-active="hasil"
         data-breadcrumb="Assessment|Hasil Assessment"
         data-category-url="assessment/assessment.html"></script>
-<script src="../js/main.js"></script>
+  <script src="../js/main.js"></script>
 
-<!-- SCRIPT MANDIRI UNTUK TAB (TIDAK BERGANTUNG PADA MAIN.JS) -->
 <script>
-  // Tunggu sebentar agar main.js selesai loading, baru jalankan script ini
-  window.addEventListener('load', function() {
-    
-    const HA_TABS = [
-      { id: 'ats1', label: 'Ujian ATS 1', icon: 'fa-file-pen',       url: 'ujian/ats1.html' },
-      { id: 'asas', label: 'Ujian ASAS',  icon: 'fa-book-open',      url: 'ujian/asas.html' },
-      { id: 'ats2', label: 'Ujian ATS 2', icon: 'fa-file-pen',       url: 'ujian/ats2.html' },
-      { id: 'asat', label: 'Ujian ASAT',  icon: 'fa-file-signature', url: 'ujian/asat.html' },
-      { id: 'asaj', label: 'Ujian ASAJ',  icon: 'fa-star',           url: 'ujian/asaj.html' },
-      { id: '7kaih', label: '7 kaih',     icon: 'fa-star',           url: 'ujian/7kaih.html' }
-    ];
+  /* =====================================================
+     KONFIGURASI TAB HASIL UJIAN
+     ===================================================== */
+  const HA_TABS = [
+    { id: 'ats1', label: 'Ujian ATS 1', icon: 'fa-file-pen',       url: 'ujian/ats1.html' },
+    { id: 'asas', label: 'Ujian ASAS',  icon: 'fa-book-open',      url: 'ujian/asas.html' },
+    { id: 'ats2', label: 'Ujian ATS 2', icon: 'fa-file-pen',       url: 'ujian/ats2.html' },
+    { id: 'asat', label: 'Ujian ASAT',  icon: 'fa-file-signature', url: 'ujian/asat.html' },
+    { id: 'asaj', label: 'Ujian ASAJ',  icon: 'fa-star',           url: 'ujian/asaj.html' },
+    { id: '7kaih', label: '7 kaih',  icon: 'fa-star',           url: 'ujian/7kaih.html' }
+  ];
 
-    let haActiveTab = null;
-    const container = document.getElementById('haNavContainer');
+  let haActiveTab = null;
 
-    if (!container) return;
-
-    // Render tombol
+  function haRenderNav() {
+    const c = document.getElementById('haNavContainer');
+    if (!c) return;
+    c.innerHTML = '';
     HA_TABS.forEach(tab => {
       const btn = document.createElement('button');
       btn.className = 'ha-nav-btn';
       btn.dataset.tab = tab.id;
-      btn.innerHTML = `<i class="fas ${tab.icon}"></i> <span>${tab.label}</span>`;
-      
-      // Gunakan onclick langsung (paling aman)
-      btn.onclick = function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        if (haActiveTab === tab.id) return;
-        haActiveTab = tab.id;
+      btn.innerHTML = `<i class="fas ${tab.icon}"></i><span>${tab.label}</span>`;
+      btn.addEventListener('click', () => haOpenTab(tab));
+      c.appendChild(btn);
+    });
+  }
 
-        // Update aktif
-        document.querySelectorAll('.ha-nav-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.tab === tab.id);
-        });
+  function haOpenTab(tab) {
+    if (haActiveTab === tab.id) return;
+    haActiveTab = tab.id;
 
-        // Sembunyikan welcome
-        const welcome = document.getElementById('haWelcome');
-        if (welcome) welcome.style.display = 'none';
+    document.querySelectorAll('.ha-nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab.id);
+    });
 
-        // Sembunyikan iframe lain
-        document.querySelectorAll('#haContentArea iframe').forEach(f => {
-          f.style.display = 'none';
-        });
+    document.getElementById('haTopbarTitle').textContent = tab.label;
 
-        // Buat/tampilkan iframe
-        const frameId = `ha-frame-${tab.id}`;
-        let frame = document.getElementById(frameId);
+    const welcome = document.getElementById('haWelcome');
+    if (welcome) welcome.remove();
 
-        if (!frame) {
-          frame = document.createElement('iframe');
-          frame.id = frameId;
-          frame.src = tab.url;
-          frame.setAttribute('title', tab.label);
-          document.getElementById('haContentArea').appendChild(frame);
-        } else {
-          frame.style.display = 'block';
-        }
-      };
-      
-      container.appendChild(btn);
+    document.querySelectorAll('#haContentArea iframe').forEach(f => {
+      f.style.display = 'none';
+    });
+
+    const frameId = `ha-frame-${tab.id}`;
+    let frame = document.getElementById(frameId);
+
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = frameId;
+      frame.src = tab.url;
+      frame.loading = 'lazy';
+      frame.setAttribute('title', tab.label);
+      document.getElementById('haContentArea').appendChild(frame);
+    } else {
+      frame.style.display = 'block';
+    }
+
+    document.getElementById('haSidebar')?.classList.remove('open');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    haRenderNav();
+    document.getElementById('haMenuToggle')?.addEventListener('click', () => {
+      document.getElementById('haSidebar')?.classList.toggle('open');
     });
   });
 </script>
