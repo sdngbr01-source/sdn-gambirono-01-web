@@ -12,7 +12,7 @@
 
 <style>
   /* ============================================
-     HASIL ASSESSMENT — layout tab atas & full width
+     HASIL ASSESSMENT — Tab Atas & Full Width
      ============================================ */
   .ha-section {
     padding: 40px 0 60px;
@@ -20,7 +20,7 @@
     min-height: calc(100vh - 80px);
   }
 
-  /* Mengubah container agar full width */
+  /* Container Full Width (menggantikan .container) */
   .ha-full-container {
     width: 100%;
     max-width: 100%;
@@ -29,7 +29,7 @@
     box-sizing: border-box;
   }
 
-  /* Wrapper utama jadi flex column (atas-bawah) bukan grid */
+  /* Wrapper: Flex Column (Atas-Bawah) */
   .ha-wrapper {
     display: flex;
     flex-direction: column;
@@ -41,16 +41,17 @@
     min-height: 600px;
   }
 
-  /* SIDEBAR KIRI diubah menjadi NAVIGASI ATAS */
+  /* SIDEBAR -> NAVIGASI ATAS */
   .ha-sidebar {
     background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
     padding: 16px 20px;
     overflow-y: auto;
     width: 100%;
     box-sizing: border-box;
+    display: block !important; /* Pastikan selalu tampil */
   }
 
-  /* Navigasi jadi horizontal */
+  /* Navigasi Horizontal */
   .ha-nav {
     display: flex;
     flex-wrap: wrap;
@@ -85,9 +86,8 @@
   /* MAIN */
   .ha-main { display: flex; flex-direction: column; background: #f8fafc; flex: 1; }
 
-  .ha-topbar {
-    display: none; /* Sembunyikan topbar karena menu sudah di atas */
-  }
+  /* Topbar disembunyikan karena menu sudah di atas */
+  .ha-topbar { display: none !important; }
 
   .ha-content {
     flex: 1; position: relative; min-height: 600px;
@@ -109,9 +109,7 @@
   .ha-welcome h3 { font-size: 1.3rem; font-weight: 700; color: #1e1b4b; margin: 0; }
   .ha-welcome p { font-size: .9rem; color: #6b7280; max-width: 360px; line-height: 1.5; margin: 0; }
 
-  /* ============================================
-     TAMPILAN MOBILE
-     ============================================ */
+  /* Mobile */
   @media (max-width: 820px) {
     .ha-full-container { padding: 0 16px; }
     .ha-wrapper { min-height: auto; }
@@ -119,7 +117,7 @@
     .ha-nav-btn { 
       padding: 8px 12px; 
       font-size: .8rem;
-      flex: 1 1 calc(50% - 10px); /* 2 kolom di HP */
+      flex: 1 1 calc(50% - 10px); 
       justify-content: center;
     }
     .ha-content { min-height: 500px; }
@@ -132,7 +130,6 @@
 <div id="navbar-placeholder"></div>
 
 <section class="breadcrumb-section">
-  <!-- Menggunakan class ha-full-container -->
   <div class="ha-full-container">
     <div class="breadcrumb">
       <a href="../index.html"><i class="fas fa-home"></i> Beranda</a>
@@ -143,7 +140,6 @@
 </section>
 
 <section class="ha-section">
-  <!-- Menggunakan class ha-full-container -->
   <div class="ha-full-container">
     <div class="section-header">
       <h2>Hasil Assessment</h2>
@@ -151,19 +147,17 @@
     </div>
 
     <div class="ha-wrapper">
-      
-      <!-- SIDEBAR DIPINDAH KE ATAS: Tetap memakai class .ha-sidebar dan id #haSidebar -->
+      <!-- Posisi Sidebar dipindah ke atas, tapi ID dan Class tetap sama -->
       <aside class="ha-sidebar" id="haSidebar">
         <div class="ha-nav" id="haNavContainer"></div>
       </aside>
 
       <main class="ha-main">
-        <!-- Topbar disembunyikan di CSS, tapi tetap ada di HTML -->
+        <!-- Topbar tetap ada di HTML sesuai aslinya, hanya disembunyikan lewat CSS -->
         <div class="ha-topbar">
           <button id="haMenuToggle"><i class="fas fa-bars"></i></button>
           <div class="ha-topbar-title" id="haTopbarTitle">Hasil Assessment</div>
         </div>
-        
         <div class="ha-content" id="haContentArea">
           <div class="ha-welcome" id="haWelcome">
             <div class="emoji">📊</div>
@@ -186,10 +180,9 @@
         data-category-url="assessment/assessment.html"></script>
   <script src="../js/main.js"></script>
 
-<!-- SCRIPT JAVASCRIPT ASLI ANDA (TIDAK DIUBAH SAMA SEKALI) -->
 <script>
   /* =====================================================
-     KONFIGURASI TAB HASIL UJIAN
+     KONFIGURASI TAB HASIL UJIAN (SAMA PERSIS SEPERTI ASLI)
      ===================================================== */
   const HA_TABS = [
     { id: 'ats1', label: 'Ujian ATS 1', icon: 'fa-file-pen',       url: 'ujian/ats1.html' },
