@@ -12,15 +12,16 @@
 
 <style>
   /* ============================================
-     HASIL ASSESSMENT — Layout Tab Atas
+     HASIL ASSESSMENT — Layout Full Width & Tab Atas
      ============================================ */
   
   .ha-section {
-    padding: 30px 0 60px;
-    background: #f4f7f6;
+    padding: 40px 0 60px;
+    background: #f4f7f6; /* Latar belakang cerah */
     min-height: calc(100vh - 80px);
   }
 
+  /* Container Full Width */
   .ha-full-container {
     width: 100%;
     max-width: 100%;
@@ -38,25 +39,27 @@
     display: flex;
     flex-direction: column;
     min-height: 75vh;
+    margin-top: 24px;
   }
 
   /* ============================================
-     NAVIGASI TAB DI ATAS (Bukan Sidebar)
+     NAVIGASI TAB DI ATAS (Menggantikan Sidebar)
      ============================================ */
   .ha-nav-top {
     display: flex;
-    flex-wrap: wrap; /* Agar turun ke bawah jika layar sempit */
+    flex-wrap: wrap;
     gap: 10px;
-    padding: 20px;
+    padding: 16px 20px;
     background: #1e1b4b; /* Warna biru gelap */
     border-bottom: 1px solid #e2e8f0;
+    align-items: center;
   }
 
   .ha-nav-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 20px;
+    padding: 10px 18px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -66,19 +69,19 @@
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
+    white-space: nowrap;
   }
 
   .ha-nav-btn i {
     font-size: 1rem;
   }
 
-  /* Efek saat di-hover */
+  /* Efek Hover & Active */
   .ha-nav-btn:hover {
     background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
   }
 
-  /* Tombol aktif */
   .ha-nav-btn.active {
     background: #ffffff;
     color: #1e1b4b;
@@ -104,9 +107,6 @@
     border: none;
     display: block;
     background: #ffffff;
-    position: absolute;
-    top: 0;
-    left: 0;
   }
 
   /* Tampilan Awal / Welcome */
@@ -129,17 +129,22 @@
   .ha-welcome p { font-size: 1rem; color: #64748b; max-width: 400px; line-height: 1.6; margin: 0; }
 
   /* ============================================
-     TAMPILAN MOBILE
+     TAMPILAN MOBILE (Lebar < 768px)
      ============================================ */
   @media (max-width: 768px) {
     .ha-full-container { padding: 0 16px; }
     .ha-nav-top {
-      padding: 15px;
+      padding: 12px;
       gap: 8px;
     }
     .ha-nav-btn {
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      flex: 1 1 calc(50% - 8px); /* Membagi 2 kolom di HP */
+      justify-content: center;
+    }
+    .ha-content, .ha-content iframe {
+      min-height: 50vh;
     }
   }
 </style>
@@ -160,16 +165,16 @@
 
 <section class="ha-section">
   <div class="ha-full-container">
-    <div class="section-header" style="margin-bottom: 20px;">
-      <h2 style="color: #1e293b; margin-bottom: 8px;">Hasil Assessment</h2>
-      <p style="color: #64748b;">Pilih jenis ujian di menu atas untuk melihat daftar nilai.</p>
+    <div class="section-header">
+      <h2>Hasil Assessment</h2>
+      <p>Daftar nilai siswa per kelas — pilih jenis ujian di tab atas</p>
     </div>
 
     <div class="ha-wrapper">
       
       <!-- NAVIGASI TAB DI ATAS -->
       <div class="ha-nav-top" id="haNavContainer">
-        <!-- Tombol akan di-render oleh JavaScript -->
+        <!-- Tombol akan di-render oleh JavaScript di bawah -->
       </div>
 
       <!-- Area Konten (Iframe) -->
@@ -215,17 +220,14 @@
     const c = document.getElementById('haNavContainer');
     if (!c) return;
     
-    // Kosongkan container
     c.innerHTML = '';
     
-    // Looping data tab untuk membuat tombol
     HA_TABS.forEach(tab => {
       const btn = document.createElement('button');
       btn.className = 'ha-nav-btn';
       btn.dataset.tab = tab.id;
-      btn.innerHTML = `<i class="fas ${tab.icon}"></i><span>${tab.label}</span>`;
+      btn.innerHTML = `<i class="fas ${tab.icon}"></i> <span>${tab.label}</span>`;
       
-      // Tambahkan event listener langsung ke tombol
       btn.addEventListener('click', function() {
         haOpenTab(tab);
       });
@@ -238,7 +240,7 @@
     if (haActiveTab === tab.id) return;
     haActiveTab = tab.id;
 
-    // 1. Update kelas 'active' pada tombol
+    // 1. Update UI menu aktif
     document.querySelectorAll('.ha-nav-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tab.id);
     });
@@ -249,16 +251,15 @@
       welcome.style.display = 'none';
     }
 
-    // 3. Sembunyikan semua iframe yang ada
+    // 3. Sembunyikan iframe lain
     document.querySelectorAll('#haContentArea iframe').forEach(f => {
       f.style.display = 'none';
     });
 
-    // 4. Cek apakah iframe sudah ada
+    // 4. Tampilkan atau buat iframe baru
     const frameId = `ha-frame-${tab.id}`;
     let frame = document.getElementById(frameId);
 
-    // Jika belum ada, buat iframe baru
     if (!frame) {
       frame = document.createElement('iframe');
       frame.id = frameId;
@@ -267,14 +268,12 @@
       frame.setAttribute('title', tab.label);
       document.getElementById('haContentArea').appendChild(frame);
     } else {
-      // Jika sudah ada, tampilkan kembali
       frame.style.display = 'block';
     }
   }
 
-  // Jalankan setelah halaman dimuat
+  // Jalankan saat DOM siap
   document.addEventListener('DOMContentLoaded', () => {
-    // Render tombol navigasi
     haRenderNav();
   });
 </script>
