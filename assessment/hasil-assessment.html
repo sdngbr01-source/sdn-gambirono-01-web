@@ -12,24 +12,32 @@
 
 <style>
   /* ============================================
-     HASIL ASSESSMENT — layout tab samping
+     HASIL ASSESSMENT — layout tab samping (FULL WIDTH)
      ============================================ */
   .ha-section {
-    padding: 60px 0;
+    padding: 40px 0 60px;
     background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
     min-height: calc(100vh - 80px);
   }
 
+  /* Menghapus batasan container agar full width */
+  .ha-full-container {
+    width: 100%;
+    max-width: 100%; /* Memastikan lebar maksimal 100% layar */
+    padding: 0 20px; /* Memberi sedikit jarak di kiri-kanan layar */
+    margin: 0 auto;
+  }
+
   .ha-wrapper {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 260px 1fr; /* Sidebar diperlebar sedikit */
     gap: 20px;
     background: #fff;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,.08);
     margin-top: 30px;
-    min-height: 600px;
+    min-height: 75vh; /* Mengikuti tinggi layar */
   }
 
   /* SIDEBAR KIRI (tab ujian) */
@@ -37,7 +45,7 @@
     background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
     padding: 20px 12px;
     overflow-y: auto;
-    max-height: 700px;
+    max-height: calc(100vh - 150px); /* Menyesuaikan tinggi layar */
   }
 
   .ha-nav {
@@ -50,12 +58,12 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 14px;
+    padding: 14px 16px;
     border-radius: 10px;
     background: transparent;
     border: 1px solid transparent;
     color: rgba(255,255,255,.85);
-    font-size: .88rem;
+    font-size: .9rem;
     font-weight: 600;
     cursor: pointer;
     transition: all .2s;
@@ -63,7 +71,7 @@
     font-family: inherit;
     width: 100%;
   }
-  .ha-nav-btn i { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+  .ha-nav-btn i { font-size: 1rem; width: 24px; text-align: center; flex-shrink: 0; }
   .ha-nav-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
   .ha-nav-btn.active {
     background: #fff;
@@ -72,15 +80,25 @@
   }
 
   /* MAIN */
-  .ha-main { display: flex; flex-direction: column; background: #f8fafc; }
+  .ha-main { 
+    display: flex; 
+    flex-direction: column; 
+    background: #f8fafc; 
+    position: relative;
+    /* Menghapus batasan tinggi agar iframe bisa memanjang */
+    min-height: 75vh;
+  }
 
   .ha-topbar {
-    display: none;
+    display: none; /* Sembunyikan di desktop */
     padding: 12px 16px;
     background: #fff;
     border-bottom: 1px solid #e5e7eb;
     align-items: center;
     gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
   }
   .ha-topbar button {
     background: #f1f5f9; border: none; color: #1e1b4b;
@@ -89,16 +107,24 @@
     display: flex; align-items: center; justify-content: center;
   }
   .ha-topbar-title {
-    flex: 1; font-weight: 700; font-size: .9rem; color: #1e1b4b;
+    flex: 1; font-weight: 700; font-size: .95rem; color: #1e1b4b;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
   .ha-content {
-    flex: 1; position: relative; min-height: 600px;
+    flex: 1; position: relative; 
+    /* Memastikan area konten memenuhi sisa ruang */
+    min-height: 75vh;
   }
+  
   .ha-content iframe {
-    width: 100%; height: 100%; min-height: 600px;
-    border: none; display: block; background: #fff;
+    width: 100%; 
+    height: 100%; 
+    /* Memaksa iframe mengambil tinggi penuh layar */
+    min-height: calc(100vh - 180px); 
+    border: none; 
+    display: block; 
+    background: #fff;
   }
 
   .ha-welcome {
@@ -107,17 +133,45 @@
     align-items: center; justify-content: center;
     padding: 40px 20px; text-align: center; gap: 12px;
   }
-  .ha-welcome .emoji { font-size: 3.5rem; }
-  .ha-welcome h3 { font-size: 1.3rem; font-weight: 700; color: #1e1b4b; margin: 0; }
-  .ha-welcome p { font-size: .9rem; color: #6b7280; max-width: 360px; line-height: 1.5; margin: 0; }
+  .ha-welcome .emoji { font-size: 4rem; }
+  .ha-welcome h3 { font-size: 1.5rem; font-weight: 700; color: #1e1b4b; margin: 0; }
+  .ha-welcome p { font-size: .95rem; color: #6b7280; max-width: 400px; line-height: 1.6; margin: 0; }
 
-  @media (max-width: 820px) {
-    .ha-wrapper { grid-template-columns: 1fr; min-height: auto; }
-    .ha-sidebar { display: none; padding: 12px; }
-    .ha-sidebar.open { display: block; }
+  /* ============================================
+     TAMPILAN MOBILE & TABLET
+     ============================================ */
+  @media (max-width: 900px) {
+    .ha-full-container { padding: 0 15px; }
+    .ha-wrapper { 
+      grid-template-columns: 1fr; 
+      min-height: auto; 
+      gap: 0;
+    }
+    
+    /* Sidebar diubah menjadi drawer dari kiri */
+    .ha-sidebar { 
+      display: none; 
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100%;
+      max-height: 100%;
+      z-index: 100;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.2);
+    }
+    .ha-sidebar.open { 
+      display: block; 
+    }
+    
     .ha-topbar { display: flex; }
-    .ha-content { min-height: 500px; }
-    .ha-content iframe { min-height: 500px; }
+    
+    .ha-content { 
+      min-height: calc(100vh - 200px); 
+    }
+    .ha-content iframe { 
+      min-height: calc(100vh - 220px); 
+    }
   }
 </style>
 </head>
@@ -126,7 +180,7 @@
 <div id="navbar-placeholder"></div>
 
 <section class="breadcrumb-section">
-  <div class="container">
+  <div class="ha-full-container">
     <div class="breadcrumb">
       <a href="../index.html"><i class="fas fa-home"></i> Beranda</a>
       <span>/</span>
@@ -136,7 +190,8 @@
 </section>
 
 <section class="ha-section">
-  <div class="container">
+  <!-- Menggunakan ha-full-container agar konten melebar maksimal -->
+  <div class="ha-full-container">
     <div class="section-header">
       <h2>Hasil Assessment</h2>
       <p>Daftar nilai siswa per kelas — pilih jenis ujian di tab samping</p>
@@ -234,6 +289,7 @@
       frame.style.display = 'block';
     }
 
+    // Tutup sidebar di mobile setelah memilih tab
     document.getElementById('haSidebar')?.classList.remove('open');
   }
 
