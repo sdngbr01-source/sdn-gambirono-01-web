@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RKAS 2027 - SDN Gambirono 01</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/breadcrumb.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+
+  <style>
+    /* ====== STYLING KHUSUS RKAS ====== */
+    .rkas-wrap { max-width: 1100px; margin: 0 auto; }
+    .rkas-hero {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff; border-radius: 18px; padding: 26px 28px;
+      margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+    .rkas-hero h2 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 700; }
+    .rkas-hero p { margin: 0; opacity: .9; font-size: .92rem; }
+
+    .rkas-card {
+      background: #fff; border: 1px solid #e5e9f2; border-radius: 16px;
+      padding: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.05);
+      margin-bottom: 16px;
+    }
+    .rkas-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .rkas-stat .lbl { font-size: .78rem; color: #6b7280; font-weight: 500; margin-bottom: 6px; }
+    .rkas-stat .val { font-size: 1.35rem; font-weight: 800; color: #111827; word-break: break-word; }
+    .rkas-stat .val.s1 { color: #2563eb; }
+    .rkas-stat .val.s2 { color: #7c3aed; }
+
+    .rkas-bar { height: 16px; border-radius: 10px; background: #eef2ff; overflow: hidden; display: flex; margin-top: 8px; }
+    .rkas-bar .b1 { background: linear-gradient(90deg,#38bdf8,#0ea5e9); }
+    .rkas-bar .b2 { background: linear-gradient(90deg,#a78bfa,#7c3aed); }
+    .rkas-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: .82rem; color: #4b5563; }
+    .rkas-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+    .rk-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: none; cursor: pointer; border-radius: 10px;
+      padding: 11px 16px; font-size: .9rem; font-weight: 700;
+      font-family: inherit; transition: .2s;
+    }
+    .rk-btn-primary { background: linear-gradient(135deg,#38bdf8,#0ea5e9); color: #0f172a; }
+    .rk-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(56,189,248,.35); }
+    .rk-btn-success { background: linear-gradient(135deg,#22c55e,#16a34a); color: #fff; }
+    .rk-btn-success:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(34,197,94,.35); }
+    .rk-btn-ghost { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+    .rk-btn-ghost:hover { background: #e5e7eb; }
+
+    .rk-login { background: #fff; border: 1px solid #e5e9f2; border-radius: 16px; padding: 20px; margin-top: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .rk-login h3 { margin: 0 0 4px; font-size: 1.05rem; color: #111827; }
+    .rk-login p { margin: 0 0 12px; font-size: .85rem; color: #6b7280; }
+    .rk-input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 2px solid #e5e7eb; font-size: 1rem; font-weight: 600;
+      letter-spacing: 1px; outline: none; font-family: inherit;
+    }
+    .rk-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.2); }
+    .rk-error { color: #dc2626; font-size: .8rem; margin-top: 6px; min-height: 16px; }
+
+    .rk-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .rk-tab {
+      padding: 9px 14px; border-radius: 10px; cursor: pointer;
+      background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb;
+      font-size: .82rem; font-weight: 600; white-space: nowrap;
+    }
+    .rk-tab.active { background: linear-gradient(135deg,#38bdf8,#0ea5e9); color: #0f172a; border-color: transparent; }
+
+    .rk-tableWrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .rk-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 560px; }
+    .rk-table th, .rk-table td { padding: 9px 8px; border-bottom: 1px solid #eef2f7; text-align: right; white-space: nowrap; }
+    .rk-table th:first-child, .rk-table td:first-child { text-align: left; }
+    .rk-table thead th { background: #f8fafc; color: #6b7280; font-weight: 700; }
+    .rk-table tfoot td { font-weight: 800; color: #111827; border-top: 2px solid #e5e7eb; }
+    .rk-barCell { position: relative; min-width: 130px; }
+    .rk-barCell .fill { position: absolute; left: 0; top: 5px; bottom: 5px; border-radius: 6px; opacity: .35; }
+    .rk-barCell span { position: relative; z-index: 1; }
+    .rk-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #4b5563; font-size: .68rem; font-weight: 700; }
+    .rk-pctbar { height: 8px; border-radius: 6px; background: #eef2ff; overflow: hidden; }
+    .rk-pctbar > div { height: 100%; background: linear-gradient(90deg,#38bdf8,#7c3aed); }
+
+    .rk-filterbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .rk-filterbar h4 { margin: 0; font-size: .95rem; color: #111827; }
+    select#rkMonthFilter {
+      background: #f8fafc !important; color: #0f172a !important;
+      border: 2px solid #38bdf8 !important; border-radius: 10px;
+      padding: 10px 14px; font-size: .92rem; font-weight: 700;
+      min-width: 190px; max-width: 100%; cursor: pointer; outline: none;
+      box-shadow: 0 0 0 3px rgba(56,189,248,.22);
+      -webkit-appearance: none; appearance: none; padding-right: 36px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat; background-position: right 12px center;
+    }
+    select#rkMonthFilter option { background: #f8fafc; color: #0f172a; font-weight: 600; }
+
+    .rk-loading { padding: 40px; text-align: center; color: #6b7280; font-size: .9rem; }
+
+    @media (max-width: 640px) {
+      .rkas-hero { padding: 18px; border-radius: 12px; }
+      .rkas-hero h2 { font-size: 1.15rem; }
+      .rkas-card { padding: 14px; border-radius: 12px; }
+      .rkas-stat .val { font-size: 1.15rem; }
+      .rk-table { font-size: .72rem; min-width: 500px; }
+      select#rkMonthFilter { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BREADCRUMB PLACEHOLDER -->
+  <section class="breadcrumb-section">
+    <div class="container">
+      <div id="breadcrumb-placeholder"></div>
+    </div>
+  </section>
+
+  <!-- KONTEN RKAS -->
+  <main class="page-content">
+    <div class="rkas-wrap">
+      <div class="rkas-hero">
+        <h2><i class="fas fa-file-invoice-dollar"></i> RKAS Tahun 2027</h2>
+        <p>Rencana Kegiatan dan Anggaran Sekolah — SDN Gambirono 01</p>
+      </div>
+
+      <div id="rkLoading" class="rk-loading">Memuat data RKAS...</div>
+      <div id="rkApp" style="display:none"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER & NAVBAR PLACEHOLDER (diisi breadcrumb-helper) -->
+  <div id="footer-placeholder"></div>
+  <div id="navbar-placeholder"></div>
+
+  <!-- BREADCRUMB HELPER -->
+  <script src="../js/breadcrumb-helper.js"
+          data-base="../"
+          data-section="rkas"
+          data-section-active="ringkasan"
+          data-breadcrumb="RKAS 2027"
+          data-hide-navbar="false"></script>
+
+  <script>
+    /* ============================================================
+       GANTI DENGAN URL WEB APP GAS ANDA (yang sudah di-deploy)
+       Bentuk: https://script.google.com/macros/s/AKfycb.../exec
+       ============================================================ */
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwPyt-QaH90okcGBMyvXuaL93wEBuDP0vuFriVx6PWtX-g2WdfxjEpi7pamGAxozOlh/exec';
+
+    const fmt = n => new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(Math.round(n||0));
+    const fmtRp = n => 'Rp ' + fmt(n);
+    const pct = n => (n||0).toFixed(1) + '%';
+    const esc = s => String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+    let DATA = null;
+    let LOGGED_IN = false;
+    let ACTIVE_TAB = 'tahap';
+    let FILTER_MONTH = 'all';
+
+    async function gasCall(fnName, ...args){
+      const url = GAS_URL + '?fn=' + encodeURIComponent(fnName) +
+                  '&args=' + encodeURIComponent(JSON.stringify(args));
+      const res = await fetch(url, { method: 'GET' });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if(json && json.error) throw new Error(json.error);
+      return json;
+    }
+
+    async function init(){
+      try {
+        const data = await gasCall('getData');
+        DATA = data;
+        document.getElementById('rkLoading').style.display = 'none';
+        document.getElementById('rkApp').style.display = 'block';
+        render();
+      } catch(err){
+        document.getElementById('rkLoading').innerHTML =
+          '<span style="color:#dc2626">Gagal memuat data: ' + esc(err.message) + '</span>';
+      }
+    }
+
+    function render(){
+      const app = document.getElementById('rkApp');
+      if(!LOGGED_IN) { app.innerHTML = renderPublic(); bindPublic(); }
+      else { app.innerHTML = renderPrivate(); bindPrivate(); }
+    }
+
+    /* ============ TAMPILAN UMUM ============ */
+    function renderPublic(){
+      const d = DATA;
+      const p1 = d.pctTahap1, p2 = d.pctTahap2;
+      return `
+        <div class="rkas-card">
+          <div class="rkas-grid">
+            <div class="rkas-stat">
+              <div class="lbl">Total Anggaran 2027</div>
+              <div class="val">${fmtRp(d.grandTotal)}</div>
+            </div>
+            <div class="rkas-stat">
+              <div class="lbl">Tahap 1 (Jan–Jun)</div>
+              <div class="val s1">${fmtRp(d.tahap1)}</div>
+              <div style="font-size:.78rem;color:#6b7280;margin-top:4px">${pct(p1)} dari total</div>
+            </div>
+            <div class="rkas-stat">
+              <div class="lbl">Tahap 2 (Jul–Des)</div>
+              <div class="val s2">${fmtRp(d.tahap2)}</div>
+              <div style="font-size:.78rem;color:#6b7280;margin-top:4px">${pct(p2)} dari total</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="rkas-bar">
+              <div class="b1" style="width:${p1}%"></div>
+              <div class="b2" style="width:${p2}%"></div>
+            </div>
+            <div class="rkas-legend">
+              <span><span class="dot" style="background:#38bdf8"></span>Tahap 1 (Jan–Jun) — ${pct(p1)}</span>
+              <span><span class="dot" style="background:#a78bfa"></span>Tahap 2 (Jul–Des) — ${pct(p2)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rkas-card" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="rk-btn rk-btn-primary" id="rkBtnLogin">
+            <i class="fas fa-lock"></i> Masukkan NIP untuk Detail
+          </button>
+          <button class="rk-btn rk-btn-success" id="rkBtnExportPublic">
+            <i class="fas fa-file-excel"></i> Download Ringkasan (Excel)
+          </button>
+        </div>
+
+        <div id="rkLoginPanel" style="display:none">
+          <div class="rk-login">
+            <h3>Login Detail RKAS</h3>
+            <p>Masukkan NIP untuk membuka rincian anggaran.</p>
+            <input id="rkNipInput" class="rk-input" type="text" placeholder="NIP" autocomplete="off">
+            <div class="rk-error" id="rkLoginError"></div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button class="rk-btn rk-btn-primary" id="rkBtnSubmitNip">Masuk</button>
+              <button class="rk-btn rk-btn-ghost" id="rkBtnCancelNip">Batal</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPublic(){
+      document.getElementById('rkBtnLogin').addEventListener('click', ()=>{
+        const p = document.getElementById('rkLoginPanel');
+        p.style.display = p.style.display === 'none' ? 'block' : 'none';
+        if(p.style.display === 'block') document.getElementById('rkNipInput').focus();
+      });
+      document.getElementById('rkBtnCancelNip').addEventListener('click', ()=>{
+        document.getElementById('rkLoginPanel').style.display = 'none';
+        document.getElementById('rkLoginError').textContent = '';
+      });
+      document.getElementById('rkBtnSubmitNip').addEventListener('click', submitNip);
+      document.getElementById('rkNipInput').addEventListener('keydown', e=>{
+        if(e.key === 'Enter') submitNip();
+      });
+      document.getElementById('rkBtnExportPublic').addEventListener('click', ()=>{
+        downloadExcel('semua', 'all');
+      });
+    }
+
+    async function submitNip(){
+      const nip = document.getElementById('rkNipInput').value.trim();
+      const err = document.getElementById('rkLoginError');
+      err.textContent = '';
+      if(!nip){ err.textContent = 'NIP wajib diisi'; return; }
+      try {
+        const ok = await gasCall('verifyNip', nip);
+        if(ok){
+          LOGGED_IN = true;
+          ACTIVE_TAB = 'tahap';
+          render();
+        } else {
+          err.textContent = 'NIP tidak terdaftar / tidak berhak.';
+        }
+      } catch(e){
+        err.textContent = 'Gagal verifikasi: ' + e.message;
+      }
+    }
+
+    /* ============ TAMPILAN DETAIL ============ */
+    function renderPrivate(){
+      return `
+        <div class="rkas-card" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="rk-btn rk-btn-ghost" id="rkBtnLogout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+          <button class="rk-btn rk-btn-success" id="rkBtnExportDetail">
+            <i class="fas fa-file-excel"></i> Download Detail (Excel)
+          </button>
+        </div>
+
+        <div class="rk-tabs">
+          <div class="rk-tab ${ACTIVE_TAB==='tahap'?'active':''}" data-tab="tahap">Proporsi Tahap & Jenis Belanja</div>
+          <div class="rk-tab ${ACTIVE_TAB==='bulan'?'active':''}" data-tab="bulan">Total Barang/Jasa per Bulan</div>
+          <div class="rk-tab ${ACTIVE_TAB==='rekap'?'active':''}" data-tab="rekap">Proporsi Rekap</div>
+        </div>
+
+        <div id="rkDetailBody"></div>
+      `;
+    }
+
+    function bindPrivate(){
+      document.getElementById('rkBtnLogout').addEventListener('click', ()=>{
+        LOGGED_IN = false;
+        render();
+      });
+      document.getElementById('rkBtnExportDetail').addEventListener('click', ()=>{
+        if(ACTIVE_TAB === 'bulan') downloadExcel('rincian', FILTER_MONTH);
+        else downloadExcel('kategori', 'all');
+      });
+      document.querySelectorAll('#rkApp .rk-tab').forEach(t=>{
+        t.addEventListener('click', ()=>{
+          ACTIVE_TAB = t.dataset.tab;
+          document.querySelectorAll('#rkApp .rk-tab').forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          renderDetailBody();
+        });
+      });
+      renderDetailBody();
+    }
+
+    function renderDetailBody(){
+      const body = document.getElementById('rkDetailBody');
+      if(ACTIVE_TAB === 'tahap') body.innerHTML = renderTahap();
+      else if(ACTIVE_TAB === 'bulan') body.innerHTML = renderBulan();
+      else body.innerHTML = renderRekap();
+
+      const sel = document.getElementById('rkMonthFilter');
+      if(sel){
+        sel.value = FILTER_MONTH;
+        sel.addEventListener('change', e=>{
+          FILTER_MONTH = e.target.value;
+          renderDetailBody();
+        });
+      }
+      const btnExp = document.getElementById('rkBtnExportFilter');
+      if(btnExp){
+        btnExp.addEventListener('click', ()=> downloadExcel('rincian', FILTER_MONTH));
+      }
+    }
+
+    /* ===== TAB 1: TAHAP + JENIS BELANJA ===== */
+    function renderTahap(){
+      const d = DATA;
+      const cats = Object.keys(d.categoryTotals).sort((a,b)=>d.categoryTotals[b]-d.categoryTotals[a]);
+      const total = d.grandTotal || 1;
+
+      const catRows = cats.map(c=>{
+        const t1 = d.stage1ByCategory[c]||0, t2 = d.stage2ByCategory[c]||0;
+        const tot = d.categoryTotals[c]||0;
+        const p = tot/total*100;
+        return `<tr>
+          <td>${esc(c)}</td>
+          <td>${fmtRp(t1)}</td>
+          <td>${fmtRp(t2)}</td>
+          <td>${fmtRp(tot)}</td>
+          <td>${pct(p)}</td>
+          <td style="min-width:90px"><div class="rk-pctbar"><div style="width:${p}%"></div></div></td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="rkas-card">
+          <h4 style="margin:0 0 10px;font-size:1rem;color:#111827">Prosentase per Jenis Belanja</h4>
+          <div class="rk-tableWrap">
+            <table class="rk-table">
+              <thead>
+                <tr><th>Jenis Belanja</th><th>Tahap 1</th><th>Tahap 2</th><th>Total</th><th>%</th><th>Visual</th></tr>
+              </thead>
+              <tbody>${catRows}</tbody>
+              <tfoot>
+                <tr><td>GRAND TOTAL</td><td>${fmtRp(d.tahap1)}</td><td>${fmtRp(d.tahap2)}</td><td>${fmtRp(d.grandTotal)}</td><td>100%</td><td></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===== TAB 2: TOTAL PER BULAN + RINCIAN FILTER ===== */
+    function renderBulan(){
+      const d = DATA;
+      const monthOpts = d.monthNames.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+
+      const max = Math.max(...d.monthlyTotals, 1);
+      const monthRows = d.monthNames.map((m,i)=>{
+        const val = d.monthlyTotals[i];
+        const w = (val/max*100).toFixed(1);
+        const tahap = i<6 ? 'Tahap 1' : 'Tahap 2';
+        const color = i<6 ? '#38bdf8' : '#a78bfa';
+        return `<tr>
+          <td>${m}</td>
+          <td class="rk-barCell"><div class="fill" style="width:${w}%;background:${color}"></div><span>${fmtRp(val)}</span></td>
+          <td>${fmt(val)}</td>
+          <td><span class="rk-pill">${tahap}</span></td>
+          <td>${pct(d.grandTotal? val/d.grandTotal*100:0)}</td>
+        </tr>`;
+      }).join('');
+
+      const fIdx = FILTER_MONTH === 'all' ? null : Number(FILTER_MONTH);
+      const fLabel = fIdx === null ? 'Semua Bulan (Jan–Des)' : d.monthNames[fIdx];
+
+      const filteredItems = d.items.filter(it=>{
+        if(fIdx === null) return it.totalItem > 0;
+        return (it.totalBulan[fIdx]||0) > 0;
+      });
+
+      let filterTotal = 0;
+      const catFilter = {};
+      filteredItems.forEach(it=>{
+        const v = fIdx === null ? it.totalItem : it.totalBulan[fIdx];
+        filterTotal += v;
+        if(it.kategori) catFilter[it.kategori] = (catFilter[it.kategori]||0) + v;
+      });
+
+      const catFilterRows = Object.keys(catFilter)
+        .sort((a,b)=>catFilter[b]-catFilter[a])
+        .map(c=>{
+          const v = catFilter[c];
+          const p = filterTotal ? v/filterTotal*100 : 0;
+          return `<tr>
+            <td>${esc(c)}</td>
+            <td>${fmtRp(v)}</td>
+            <td>${pct(p)}</td>
+            <td style="min-width:90px"><div class="rk-pctbar"><div style="width:${p}%"></div></div></td>
+          </tr>`;
+        }).join('');
+
+      const itemRows = filteredItems
+        .sort((a,b)=>{
+          const va = fIdx===null ? a.totalItem : a.totalBulan[fIdx];
+          const vb = fIdx===null ? b.totalItem : b.totalBulan[fIdx];
+          return vb - va;
+        })
+        .map(it=>{
+          const qtyVal = fIdx===null ? it.qty.reduce((a,b)=>a+b,0) : it.qty[fIdx];
+          const totalVal = fIdx===null ? it.totalItem : it.totalBulan[fIdx];
+          return `<tr>
+            <td>${esc(it.kategori||'-')}</td>
+            <td>${esc(it.uraian||'-')}</td>
+            <td>${esc(it.satuan||'-')}</td>
+            <td>${fmtRp(it.harga)}</td>
+            <td>${fmt(qtyVal)}</td>
+            <td>${fmtRp(totalVal)}</td>
+          </tr>`;
+        }).join('');
+
+      return `
+        <div class="rkas-card">
+          <h4 style="margin:0 0 10px;font-size:1rem;color:#111827">Total Anggaran per Bulan</h4>
+          <div class="rk-tableWrap">
+            <table class="rk-table">
+              <thead><tr><th>Bulan</th><th>Total</th><th>Nilai</th><th>Tahap</th><th>% Total</th></tr></thead>
+              <tbody>${monthRows}</tbody>
+              <tfoot><tr><td>GRAND TOTAL</td><td>${fmtRp(d.grandTotal)}</td><td>${fmt(d.grandTotal)}</td><td></td><td>100%</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="rkas-card">
+          <div class="rk-filterbar">
+            <h4>Rincian Barang/Jasa — Filter Bulan</h4>
+            <select id="rkMonthFilter">
+              <option value="all">Semua Bulan (Jan–Des)</option>
+              ${monthOpts}
+            </select>
+            <button class="rk-btn rk-btn-success" id="rkBtnExportFilter">
+              <i class="fas fa-file-excel"></i> Download ${fLabel}
+            </button>
+            <span class="rk-pill">Filter: ${fLabel}</span>
+          </div>
+
+          <div class="rkas-grid" style="margin-bottom:12px">
+            <div class="rkas-card" style="margin:0">
+              <div style="font-size:.78rem;color:#6b7280;font-weight:500;margin-bottom:4px">Total ${fLabel}</div>
+              <div style="font-size:1.2rem;font-weight:800;color:#111827">${fmtRp(filterTotal)}</div>
+            </div>
+            <div class="rkas-card" style="margin:0">
+              <div style="font-size:.78rem;color:#6b7280;font-weight:500;margin-bottom:4px">Jumlah Item</div>
+              <div style="font-size:1.2rem;font-weight:800;color:#111827">${filteredItems.length}</div>
+            </div>
+            <div class="rkas-card" style="margin:0">
+              <div style="font-size:.78rem;color:#6b7280;font-weight:500;margin-bottom:4px">Jumlah Kategori</div>
+              <div style="font-size:1.2rem;font-weight:800;color:#111827">${Object.keys(catFilter).length}</div>
+            </div>
+          </div>
+
+          <h4 style="margin:0 0 8px;font-size:.92rem;color:#111827">Prosentase Jenis Belanja — ${fLabel}</h4>
+          <div class="rk-tableWrap" style="margin-bottom:14px">
+            <table class="rk-table">
+              <thead><tr><th>Jenis Belanja</th><th>Total</th><th>%</th><th>Visual</th></tr></thead>
+              <tbody>${catFilterRows || '<tr><td colspan="4" style="text-align:center;color:#6b7280">Tidak ada data</td></tr>'}</tbody>
+              <tfoot><tr><td>TOTAL</td><td>${fmtRp(filterTotal)}</td><td>100%</td><td></td></tr></tfoot>
+            </table>
+          </div>
+
+          <h4 style="margin:0 0 8px;font-size:.92rem;color:#111827">Rincian Item — ${fLabel}</h4>
+          <div class="rk-tableWrap">
+            <table class="rk-table">
+              <thead><tr><th>Kategori</th><th>Uraian</th><th>Satuan</th><th>Harga</th><th>Qty</th><th>Total</th></tr></thead>
+              <tbody>${itemRows || '<tr><td colspan="6" style="text-align:center;color:#6b7280">Tidak ada data</td></tr>'}</tbody>
+              <tfoot><tr><td colspan="5">TOTAL ${fLabel}</td><td>${fmtRp(filterTotal)}</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===== TAB 3: REKAP ===== */
+    function renderRekap(){
+      const d = DATA;
+      const cats = Object.keys(d.categoryTotals).sort((a,b)=>d.categoryTotals[b]-d.categoryTotals[a]);
+      const maxCat = Math.max(...cats.map(c=>d.categoryTotals[c]), 1);
+
+      const catBarRows = cats.map(c=>{
+        const t1 = d.stage1ByCategory[c]||0, t2 = d.stage2ByCategory[c]||0;
+        const tot = d.categoryTotals[c];
+        const w = (tot/maxCat*100).toFixed(1);
+        const p1 = tot ? (t1/tot*100) : 0;
+        const p2 = tot ? (t2/tot*100) : 0;
+        return `<tr>
+          <td>${esc(c)}</td>
+          <td class="rk-barCell"><div class="fill" style="width:${w}%;background:#38bdf8"></div><span>${fmtRp(tot)}</span></td>
+          <td>${fmtRp(t1)}</td>
+          <td>${fmtRp(t2)}</td>
+          <td>${pct(p1)} / ${pct(p2)}</td>
+        </tr>`;
+      }).join('');
+
+      const catMonthlyRows = cats.map(c=>{
+        const arr = d.monthlyByCategory[c] || new Array(12).fill(0);
+        const tot = arr.reduce((a,b)=>a+b,0) || 1;
+        const cells = arr.map(v=>{
+          const p = (v/tot*100);
+          return `<td title="${fmtRp(v)}">${p>0?p.toFixed(0)+'%':'-'}</td>`;
+        }).join('');
+        return `<tr><td>${esc(c)}</td>${cells}<td>${fmtRp(tot)}</td></tr>`;
+      }).join('');
+
+      const monthHeader = d.monthNames.map(m=>`<th>${m}</th>`).join('');
+
+      return `
+        <div class="rkas-card">
+          <h4 style="margin:0 0 10px;font-size:1rem;color:#111827">Proporsi Rekap per Kategori</h4>
+          <div class="rk-tableWrap">
+            <table class="rk-table">
+              <thead>
+                <tr><th>Kategori</th><th>Total</th><th>Tahap 1</th><th>Tahap 2</th><th>Proporsi T1/T2</th></tr>
+              </thead>
+              <tbody>${catBarRows}</tbody>
+              <tfoot>
+                <tr><td>GRAND TOTAL</td><td>${fmtRp(d.grandTotal)}</td><td>${fmtRp(d.tahap1)}</td><td>${fmtRp(d.tahap2)}</td><td>${pct(d.pctTahap1)} / ${pct(d.pctTahap2)}</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="rkas-card">
+          <h4 style="margin:0 0 10px;font-size:1rem;color:#111827">Proporsi Bulanan per Kategori (%)</h4>
+          <div class="rk-tableWrap">
+            <table class="rk-table">
+              <thead><tr><th>Kategori</th>${monthHeader}<th>Total</th></tr></thead>
+              <tbody>${catMonthlyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===== DOWNLOAD EXCEL (dari HTML hasil exportExcel GAS) ===== */
+    async function downloadExcel(scope, monthIndex){
+      try {
+        const html = await gasCall('exportExcel', scope, monthIndex);
+        const blob = new Blob(['\ufeff', html], {type: 'application/vnd.ms-excel'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const label = monthIndex === 'all' ? 'semua-bulan'
+                    : (DATA.monthNames[Number(monthIndex)] || 'bulan');
+        a.download = `RKAS-2027_${scope}_${label}.xls`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch(err){
+        alert('Gagal download Excel: ' + err.message);
+      }
+    }
+
+    /* ===== START ===== */
+    init();
+  </script>
+</body>
+</html>

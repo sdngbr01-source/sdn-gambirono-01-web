@@ -136,6 +136,14 @@
                 { key: 'buat', href: 'surat1.html', icon: 'fa-pen-fancy', label: 'Buat Surat' }
             ]
         },
+rkas: {
+    label: 'RKAS 2027',
+    icon: 'fa-file-invoice-dollar',
+    layout: 'sidebar',
+    menus: [
+        { key: 'ringkasan', href: 'index.html', icon: 'fa-chart-pie', label: 'Ringkasan Tahap' }
+    ]
+},
         kesiswaan: {
             label: 'Kesiswaan',
             icon: 'fa-users',
@@ -220,6 +228,7 @@
                         <li><a href="${base}prestasi/prestasi.html">Prestasi Siswa</a></li>
                         <li><a href="${base}jurnal/jurnal.html">Jurnal Siswa</a></li>
                         <li><a href="${base}assessment/assessment.html">Assesment</a></li>
+			<li><a href="${base}rkas/index.html">RKAS 2027</a></li>
                         <li class="nav-parent">
                             <a href="javascript:void(0)" class="nav-parent-link">Kesiswaan <i class="fas fa-chevron-down"></i></a>
                             <ul class="nav-submenu">
