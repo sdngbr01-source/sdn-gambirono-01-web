@@ -9,6 +9,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
+<style>
+/* ===== ANTI COPY NIP ===== */
+.nip {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    cursor: default;
+    position: relative;
+}
+.nip::selection { background: transparent; }
+.nip::-moz-selection { background: transparent; }
+.nip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+</style>
 </head>
 <body>
 
@@ -48,7 +68,7 @@
                 <div class="guru-info">
                     <h3>Dwi Jita Pahlawati, S.Pd.</h3>
                     <p class="jabatan">Kepala Sekolah</p>
-                    <p class="nip">NIP. 198506012014122003</p>
+                    <p class="nip" data-nip="198506012014122003">NIP. 198506012014122•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -59,7 +79,7 @@
                 <div class="guru-info">
                     <h3>Nasiha Nurhainik, S.Pd.</h3>
                     <p class="jabatan">Guru Kelas 2A</p>
-                    <p class="nip">NIP. 19670128 199202 2 001</p>
+                    <p class="nip" data-nip="196701281992022001">NIP. 196701281992022•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -70,7 +90,7 @@
                 <div class="guru-info">
                     <h3>Endah Budi Pinaryati, S.Pd.</h3>
                     <p class="jabatan">Guru Kelas 3A</p>
-                    <p class="nip">NIP. 19670122 199202 2 001</p>
+                    <p class="nip" data-nip="196701221992022001">NIP. 196701221992022•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -81,7 +101,7 @@
                 <div class="guru-info">
                     <h3>Isminarni, S.Pd.</h3>
                     <p class="jabatan">Guru Kelas 4A</p>
-                    <p class="nip">NIP. 19691211 200212 2 003</p>
+                    <p class="nip" data-nip="196912112002122003">NIP. 196912112002122•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -92,7 +112,7 @@
                 <div class="guru-info">
                     <h3>Mohamad Hariyanto, S.Pd. Gr.</h3>
                     <p class="jabatan">Guru Kelas 5B</p>
-                    <p class="nip">NIP. 19710517 201412 1 001</p>
+                    <p class="nip" data-nip="197105172014121001">NIP. 197105172014121•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -103,7 +123,7 @@
                 <div class="guru-info">
                     <h3>Sumini, S.Pd. SD, Gr.</h3>
                     <p class="jabatan">Guru Kelas 6A</p>
-                    <p class="nip">NIPPPK 198403032022212005</p>
+                    <p class="nip" data-nip="198403032022212005">NIPPPK 198403032022212•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -114,7 +134,7 @@
                 <div class="guru-info">
                     <h3>Dewi Retno Titisari, S.Pd. SD. Gr.</h3>
                     <p class="jabatan">Guru Kelas 1A</p>
-                    <p class="nip">NIPPPK 198412252022212002</p>
+                    <p class="nip" data-nip="198412252022212002">NIPPPK 198412252022212•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-mapel">
@@ -125,7 +145,7 @@
                 <div class="guru-info">
                     <h3>Mahardika Setyo Saputra, S.Pd. Gr.</h3>
                     <p class="jabatan">Guru PJOK A</p>
-                    <p class="nip">NIPPPK 198908062022211001</p>
+                    <p class="nip" data-nip="198908062022211001">NIPPPK 198908062022211•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-mapel">
@@ -136,7 +156,7 @@
                 <div class="guru-info">
                     <h3>Ahmad Azhar Anas, S.Pd. Gr.</h3>
                     <p class="jabatan">Guru PJOK B</p>
-                    <p class="nip">NIPPPK 198405192022211001</p>
+                    <p class="nip" data-nip="198405192022211001">NIPPPK 198405192022211•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-mapel">
@@ -147,7 +167,7 @@
                 <div class="guru-info">
                     <h3>Nuril Hidayati, S.Pd.I, Gr.</h3>
                     <p class="jabatan">Guru PAI B</p>
-                    <p class="nip">NIPPPK 198301162023212008</p>
+                    <p class="nip" data-nip="198301162023212008">NIPPPK 198301162023212•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -158,7 +178,7 @@
                 <div class="guru-info">
                     <h3>Linda Susanti, S.Pd. Gr.</h3>
                     <p class="jabatan">Guru Kelas 6B</p>
-                    <p class="nip">NIPPPK 199606202025212026</p>
+                    <p class="nip" data-nip="199606202025212026">NIPPPK 199606202025212•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-mapel">
@@ -169,7 +189,7 @@
                 <div class="guru-info">
                     <h3>Wahyudiono, S.Pd.I. Gr.</h3>
                     <p class="jabatan">Guru PAI A</p>
-                    <p class="nip">NIPPPPK PW. 198505142025211103</p>
+                    <p class="nip" data-nip="198505142025211103">NIPPPPK PW. 198505142025211•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -180,7 +200,7 @@
                 <div class="guru-info">
                     <h3>Mustika Wulandari, S.Pd.</h3>
                     <p class="jabatan">Guru Kelas 3B</p>
-                    <p class="nip">NIPPK PW. 200107042025212010</p>
+                    <p class="nip" data-nip="200107042025212010">NIPPK PW. 200107042025212•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -191,7 +211,7 @@
                 <div class="guru-info">
                     <h3>Suci Anandatus Sholekha</h3>
                     <p class="jabatan">Guru Kelas 1B</p>
-                    <p class="nip">NIPPPPK PW. 200112102025212026</p>
+                    <p class="nip" data-nip="200112102025212026">NIPPPPK PW. 200112102025212•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="staff">
@@ -202,7 +222,7 @@
                 <div class="guru-info">
                     <h3>Narno Supriadi</h3>
                     <p class="jabatan">Penjaga Sekolah</p>
-                    <p class="nip">NIPPPPK PW. 197505102025211076</p>
+                    <p class="nip" data-nip="197505102025211076">NIPPPPK PW. 197505102025211•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="staff">
@@ -213,7 +233,7 @@
                 <div class="guru-info">
                     <h3>M. Afrizal Effendi</h3>
                     <p class="jabatan">Operator Layanan Operasional</p>
-                    <p class="nip">NIPPPPK PW. 199806102025211049</p>
+                    <p class="nip" data-nip="199806102025211049">NIPPPPK PW. 199806102025211•••</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -224,7 +244,7 @@
                 <div class="guru-info">
                     <h3>Abdul Hamid, S.Pd.</h3>
                     <p class="jabatan">Guru Kelas 4B</p>
-                    <p class="nip">NIP. -</p>
+                    <p class="nip" data-nip="">NIP. -</p>
                 </div>
             </div>
             <div class="guru-card" data-kategori="guru-kelas">
@@ -235,10 +255,9 @@
                 <div class="guru-info">
                     <h3>Izar Alfian, S.Pd, M.Pd, Gr.</h3>
                     <p class="jabatan">Guru Kelas 5A</p>
-                    <p class="nip">NIP. -</p>
+                    <p class="nip" data-nip="">NIP. -</p>
                 </div>
             </div>
-           
         </div>
 
         <div class="guru-note">
@@ -268,6 +287,53 @@ function filterGuru(kategori) {
         }
     });
 }
+
+/* ===== PROTEKSI COPY NIP ===== */
+document.addEventListener('DOMContentLoaded', function() {
+    const nips = document.querySelectorAll('.nip');
+
+    nips.forEach(el => {
+        // Blokir klik kanan
+        el.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            return false;
+        });
+
+        // Blokir drag
+        el.addEventListener('dragstart', e => {
+            e.preventDefault();
+            return false;
+        });
+
+        // Blokir Ctrl+C / Cmd+C saat seleksi di area NIP
+        el.addEventListener('copy', e => {
+            e.preventDefault();
+            if (e.clipboardData) {
+                e.clipboardData.setData('text/plain', '');
+            }
+            return false;
+        });
+
+        // Blokir Ctrl+C di seluruh dokumen jika ada seleksi di dalam .nip
+        document.addEventListener('copy', function(e) {
+            const sel = window.getSelection().toString();
+            if (sel && sel.includes(el.textContent.trim())) {
+                e.preventDefault();
+                if (e.clipboardData) {
+                    e.clipboardData.setData('text/plain', '');
+                }
+            }
+        });
+
+        // Blokir Ctrl+C / Ctrl+X / Ctrl+A saat fokus di NIP
+        el.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    });
+});
 </script>
 </body>
 </html>
