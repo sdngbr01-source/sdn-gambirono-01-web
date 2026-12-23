@@ -1071,3 +1071,37 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+/* ============================================
+   PROTEKSI COPY NIP GLOBAL
+   ============================================ */
+document.addEventListener('copy', function(e) {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    const text = sel.toString();
+    // Jika teks yang dipilih mengandung pola NIP (16-18 digit), blokir
+    if (/\b\d{16,18}\b/.test(text)) {
+        e.preventDefault();
+        if (e.clipboardData) {
+            e.clipboardData.setData('text/plain', '');
+        }
+        // Opsional: beri notifikasi
+        // alert('NIP tidak dapat disalin.');
+    }
+});
+
+/* Blokir klik kanan di semua elemen .nip */
+document.addEventListener('contextmenu', function(e) {
+    if (e.target.closest('.nip')) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+/* Blokir drag-start di semua elemen .nip */
+document.addEventListener('dragstart', function(e) {
+    if (e.target.closest('.nip')) {
+        e.preventDefault();
+        return false;
+    }
+});
